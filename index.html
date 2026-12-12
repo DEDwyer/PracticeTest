@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Test</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Poppins", "Trebuchet MS", system-ui, sans-serif;
+  background: #0a8fe6; color: #1b2a49; min-height: 100vh;
+}
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 24px; background: #0a6fc0; color: #fff;
+}
+header h1 { margin: 0; font-size: 22px; }
+nav { display: flex; gap: 8px; }
+.tab {
+  font: inherit; font-size: 15px; padding: 6px 16px; border: 2px solid #fff;
+  background: transparent; color: #fff; border-radius: 999px; cursor: pointer;
+}
+.tab.active { background: #fff; color: #0a6fc0; font-weight: bold; }
+main { max-width: 1100px; margin: 20px auto; padding: 0 24px; }
+
+/* landing + gate */
+.center { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 70vh; text-align: center; }
+.welcome { color: #fff; font-size: 56px; margin: 0 0 6px; }
+.ask { color: #e6f4ff; font-size: 28px; margin: 0 0 36px; }
+.role-row { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; }
+.role {
+  font: inherit; font-size: 34px; font-weight: 600; color: #1b2a49; background: #eaf3fa; border: 0;
+  border-radius: 22px; width: 320px; padding: 34px 10px; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,.2);
+}
+.role:hover { background: #fff; transform: translateY(-2px); }
+.role .emoji { display: block; font-size: 70px; margin-bottom: 6px; }
+.gate-card { background: #eaf3fa; border-radius: 22px; padding: 30px 40px; width: 100%; max-width: 580px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.gate-card h2 { margin: 0 0 6px; font-size: 28px; }
+.gate-card p { margin: 0 0 16px; font-size: 22px; }
+.gate-card input { font-size: 24px; margin: 0 0 8px; }
+#gate-msg { min-height: 26px; color: #c0392b; font-weight: 600; margin-bottom: 8px; }
+.btns { display: flex; gap: 12px; justify-content: flex-end; }
+.pill {
+  font: inherit; font-size: 20px; font-weight: 600; padding: 10px 28px; border-radius: 999px; border: 2px solid #f6d46a;
+  background: #f6d46a; color: #1b2a49; cursor: pointer;
+}
+.pill:hover { background: #f2c53d; }
+.pill.light { background: #fff; color: #0a6fc0; border-color: #0a6fc0; }
+
+/* progress */
+#progress-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+#progress-wrap { flex: 1; height: 14px; background: #e8f3fb; border-radius: 999px; overflow: hidden; }
+#progress-bar { height: 100%; width: 0; background: #f2b632; border-radius: 999px; transition: width .3s; }
+#progress-text { color: #fff; font-size: 16px; min-width: 110px; text-align: right; }
+
+/* question box with banner */
+#qbox { background: #f4f9fd; border-radius: 22px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+#banner { background: #dbe9f5; border-bottom: 2px solid #c9dcec; padding: 14px 24px; display: flex; align-items: center; gap: 16px; }
+#q-text { font-size: 28px; font-weight: 500; margin: 0; line-height: 1.3; }
+#speak {
+  flex: none; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #1b6fd6; color: #fff;
+  font-size: 20px; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.2);
+}
+#speak:hover { background: #1558ab; }
+#picarea { padding: 12px 20px 16px; }
+#q-pic { text-align: center; }
+#q-pic svg { max-width: 100%; height: auto; max-height: 280px; }
+#q-img { max-width: 100%; max-height: 280px; display: block; margin: 0 auto; border-radius: 10px; }
+#q-visual { font-size: 44px; text-align: center; white-space: pre-line; line-height: 1.4; }
+#q-visual:empty, #q-pic:empty { display: none; }
+#picarea:empty { display: none; }
+
+/* answers */
+#choices { display: flex; gap: 16px; margin-top: 18px; }
+.choice {
+  flex: 1; font: inherit; font-size: 30px; padding: 26px 18px; min-height: 84px;
+  border: 0; border-radius: 10px; cursor: pointer; text-align: left;
+  background: #f1f7fc; color: #3a4a6a; box-shadow: 0 2px 0 rgba(0,0,0,.15);
+}
+.choice.pic { text-align: center; padding: 10px; }
+.choice.pic svg { max-width: 100%; height: auto; max-height: 150px; }
+.choice:hover:not(:disabled) { background: #dcecf8; }
+.choice.right { background: #b7f0c0; box-shadow: inset 0 0 0 4px #2e9e45; }
+.choice.wrong { background: #ffd0cf; box-shadow: inset 0 0 0 4px #d64545; }
+.choice:disabled { cursor: default; }
+
+#bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; min-height: 64px; }
+#feedback { font-size: 34px; font-weight: bold; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.2); }
+#next, .big {
+  font: inherit; font-size: 24px; padding: 12px 30px; border-radius: 999px; border: 0;
+  background: #f6d46a; color: #1b2a49; cursor: pointer; font-weight: 600;
+}
+#next:hover, .big:hover { background: #f2c53d; }
+
+#done { background: #eaf3fa; border-radius: 22px; padding: 36px; text-align: center; }
+#score { font-size: 28px; }
+#empty { text-align: center; font-size: 22px; color: #fff; }
+
+/* teacher mode */
+.card { background: #fff; border-radius: 18px; padding: 24px; margin-bottom: 20px; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+label { display: block; margin-bottom: 12px; font-weight: bold; }
+input, textarea, select {
+  display: block; width: 100%; margin-top: 4px; padding: 10px; font: inherit; font-size: 17px;
+  border: 2px solid #b8cfe8; border-radius: 10px;
+}
+.row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.plain { font: inherit; padding: 10px 18px; border-radius: 10px; border: 2px solid #0a6fc0; background: #fff; color: #0a6fc0; cursor: pointer; margin-top: 16px; }
+.danger { border-color: #d64545; color: #d64545; }
+#list { padding-left: 24px; }
+#list li { margin-bottom: 12px; }
+.q-actions button { font: inherit; font-size: 14px; margin-right: 6px; padding: 4px 10px; cursor: pointer; }
+.q-ans { color: #2e9e45; font-weight: bold; }
+.q-thumb { max-height: 40px; vertical-align: middle; }
+.hint { font-weight: normal; font-size: 13px; color: #556; }
+[hidden] { display: none !important; }
+
+@media (max-width: 700px) { #choices { flex-direction: column; } .role { width: 100%; } }
+
+/* teacher layout */
+#teacher { max-width: 1250px; }
+.tlayout { display: flex; gap: 20px; align-items: flex-start; }
+#tside { flex: none; width: 220px; background: #fff; border-radius: 18px; padding: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+.side { display: block; width: 100%; text-align: left; font: inherit; font-weight: 600; color: #1b2a49; background: transparent; border: 0; border-radius: 10px; padding: 12px 14px; cursor: pointer; margin-bottom: 4px; }
+.side:hover { background: #eef5fb; }
+.side.active { background: #dbe9f5; color: #0a6fc0; }
+#tcontent { flex: 1; min-width: 0; }
+.tablewrap { overflow-x: auto; }
+#res-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+#res-table th, #res-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #dbe6f0; font-size: 15px; }
+#res-table th { background: #eef5fb; }
+#name-msg { min-height: 26px; color: #c0392b; font-weight: 600; margin-bottom: 8px; }
+@media (max-width: 800px) { .tlayout { flex-direction: column; } #tside { width: 100%; } }
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Practice Test</h1>
+  <nav id="nav" hidden>
+    <button id="tab-student" class="tab active">Student</button>
+    <button id="tab-teacher" class="tab">Teacher</button>
+    <button id="switch-user" class="tab">Switch user</button>
+  </nav>
+</header>
+
+<main id="landing" class="center" hidden>
+  <h1 class="welcome">Welcome!</h1>
+  <p class="ask">Are you a student or a teacher?</p>
+  <div class="role-row">
+    <button id="role-student" class="role"><span class="emoji">🌟</span>I'm a Student</button>
+    <button id="role-teacher" class="role"><span class="emoji">🍎</span>I'm a Teacher</button>
+  </div>
+</main>
+
+<main id="namepage" class="center" hidden>
+  <div class="gate-card">
+    <h2>What is your name?</h2>
+    <p>Type your name, then press Start.</p>
+    <input id="name-input" autocomplete="off" placeholder="Type your name here...">
+    <div id="name-msg" role="alert"></div>
+    <div class="btns">
+      <button id="name-back" class="pill light">Back</button>
+      <button id="name-go" class="pill">Start</button>
+    </div>
+  </div>
+</main>
+
+<main id="gate" class="center" hidden>
+  <div class="gate-card">
+    <h2>Teacher check</h2>
+    <p>Type the word <b>Teacher</b> (with a capital T) in the box.</p>
+    <input id="gate-input" autocomplete="off" placeholder="Type here...">
+    <div id="gate-msg" role="alert"></div>
+    <div class="btns">
+      <button id="gate-back" class="pill light">Back</button>
+      <button id="gate-go" class="pill">Continue</button>
+    </div>
+  </div>
+</main>
+
+<main id="student" hidden>
+  <div id="progress-row">
+    <div id="progress-wrap"><div id="progress-bar"></div></div>
+    <div id="progress-text"></div>
+  </div>
+  <section id="quiz">
+    <div id="qbox">
+      <div id="banner">
+        <button id="speak" title="Read the question aloud" aria-label="Read the question aloud">&#128266;</button>
+        <h2 id="q-text"></h2>
+      </div>
+      <div id="picarea">
+        <div id="q-pic"></div>
+        <img id="q-img" alt="" hidden>
+        <div id="q-visual"></div>
+      </div>
+    </div>
+    <div id="choices"></div>
+    <div id="bottom">
+      <div id="feedback" role="status" aria-live="polite"></div>
+      <button id="next" hidden>Next &rarr;</button>
+    </div>
+  </section>
+  <section id="done" hidden>
+    <h2>All done! 🎉</h2>
+    <p id="score"></p>
+    <button id="restart" class="big">Try again</button>
+  </section>
+  <p id="empty" hidden>No questions yet. Switch to Teacher mode to add some.</p>
+</main>
+
+<main id="teacher" hidden>
+<div class="tlayout">
+<aside id="tside">
+  <button id="nav-questions" class="side active">Edit Questions</button>
+  <button id="nav-results" class="side">Practice Test Results</button>
+</aside>
+<div id="tcontent">
+<div id="panel-questions">
+  <section class="card">
+    <h2 id="form-title">Add a question</h2>
+    <label>Question
+      <textarea id="f-text" rows="2"></textarea>
+    </label>
+    <label>Picture: upload an image
+      <input type="file" id="f-file" accept="image/*">
+    </label>
+    <label>Or emoji / text picture <span class="hint">(optional, e.g. 🍎🍎🍎)</span>
+      <textarea id="f-visual" rows="2"></textarea>
+    </label>
+    <label>Answer 1 <input id="f-a0"></label>
+    <label>Answer 2 <input id="f-a1"></label>
+    <label>Answer 3 <input id="f-a2"></label>
+    <label>Correct answer
+      <select id="f-correct">
+        <option value="0">Answer 1</option>
+        <option value="1">Answer 2</option>
+        <option value="2">Answer 3</option>
+      </select>
+    </label>
+    <div class="row">
+      <button id="f-save" class="big">Save question</button>
+      <button id="f-cancel" class="plain" hidden>Cancel edit</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Questions (<span id="count">0</span>)</h2>
+    <ol id="list"></ol>
+    <div class="row">
+      <button id="reset-seed" class="plain">Reset to starter questions</button>
+      <button id="clear-all" class="plain danger">Delete all</button>
+    </div>
+  </section>
+</div>
+<div id="panel-results" hidden>
+  <section class="card">
+    <h2>Practice Test Results</h2>
+    <p id="res-empty">No finished practice tests are saved on this device yet.</p>
+    <div class="tablewrap">
+      <table id="res-table" hidden>
+        <thead><tr><th>Student</th><th>Started</th><th>Finished</th><th>Right on first try</th><th>Picks</th><th></th></tr></thead>
+        <tbody id="res-body"></tbody>
+      </table>
+    </div>
+    <div class="row">
+      <button id="export-csv" class="big">Export to CSV</button>
+      <button id="clear-results" class="plain danger">Delete all results</button>
+    </div>
+  </section>
+</div>
+</div>
+</div>
+</main>
+
+<script>
+// Detailed vector drawings. A spec looks like "frog:5" or "tenframe:6:4".
+const svg = (w, h, inner) =>
+  `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const INK = "#1b2a49";
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+
+/* ---------- shared pieces ---------- */
+function apple(x, y, r) {
+  r = r || 12;
+  return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#dd3b34" stroke="#8c1b17" stroke-width="2"/>
+    <ellipse cx="${x - r * .35}" cy="${y - r * .4}" rx="${r * .25}" ry="${r * .15}" fill="#fff" opacity=".55" transform="rotate(-30 ${x - r * .35} ${y - r * .4})"/>
+    <path d="M${x},${y - r} Q${x + 2},${y - r - 7} ${x + 5},${y - r - 9}" stroke="#5a3a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M${x + 2},${y - r - 3} Q${x + 12},${y - r - 10} ${x + 14},${y - r - 2} Q${x + 7},${y - r + 1} ${x + 2},${y - r - 3} Z" fill="#4caf50" stroke="#2c7a31" stroke-width="1"/></g>`;
+}
+function dot(x, y, c) {
+  return `<circle cx="${x}" cy="${y}" r="15" fill="${c}" stroke="#555" stroke-width="1.5"/><ellipse cx="${x - 5}" cy="${y - 6}" rx="4.5" ry="3" fill="#fff" opacity=".5"/>`;
+}
+function kidHead(x, y, hair, girl, skin) {
+  skin = skin || "#f2c7a0";
+  let h = `<circle cx="${x}" cy="${y}" r="15" fill="${skin}" stroke="#8a5a3a" stroke-width="1.5"/>`;
+  h += `<path d="M${x - 16},${y - 2} Q${x - 17},${y - 20} ${x},${y - 19} Q${x + 17},${y - 20} ${x + 16},${y - 2} Q${x + 8},${y - 12} ${x - 2},${y - 10} Q${x - 10},${y - 9} ${x - 16},${y - 2} Z" fill="${hair}"/>`;
+  if (girl) h += `<circle cx="${x - 17}" cy="${y + 2}" r="5" fill="${hair}"/><circle cx="${x + 17}" cy="${y + 2}" r="5" fill="${hair}"/>`;
+  h += `<circle cx="${x - 5}" cy="${y}" r="2" fill="#222"/><circle cx="${x + 5}" cy="${y}" r="2" fill="#222"/>`;
+  h += `<path d="M${x - 5},${y + 6} Q${x},${y + 11} ${x + 5},${y + 6}" fill="none" stroke="#a33" stroke-width="1.8" stroke-linecap="round"/>`;
+  h += `<circle cx="${x - 9}" cy="${y + 5}" r="2.5" fill="#f59aa5" opacity=".6"/><circle cx="${x + 9}" cy="${y + 5}" r="2.5" fill="#f59aa5" opacity=".6"/>`;
+  return h;
+}
+
+/* ---------- frog on lily pads ---------- */
+function frogShape(x, y) {
+  return `<g transform="translate(${x} ${y})">
+ <path d="M-34,-8 Q-62,-30 -48,-52 Q-30,-62 -16,-40 Q-10,-20 -4,-8 Z" fill="#3f9e46" stroke="#256b2c" stroke-width="2.5"/>
+ <path d="M-50,-4 Q-72,2 -80,-8 L-66,-14 L-72,-20 L-56,-18 Q-50,-20 -42,-12 Z" fill="#4caf50" stroke="#256b2c" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M-40,-6 Q-48,-62 6,-68 Q52,-70 62,-34 Q66,-8 40,-4 Z" fill="#58b85e" stroke="#256b2c" stroke-width="3"/>
+ <path d="M-8,-5 Q-4,-30 24,-30 Q52,-30 56,-12 Q50,-4 40,-4 Z" fill="#d8f0b8"/>
+ <circle cx="-12" cy="-48" r="6" fill="#2f8038" opacity=".7"/><circle cx="8" cy="-58" r="5" fill="#2f8038" opacity=".7"/><circle cx="-24" cy="-30" r="4.5" fill="#2f8038" opacity=".7"/><circle cx="18" cy="-44" r="3.5" fill="#2f8038" opacity=".7"/>
+ <path d="M34,-10 Q40,-2 46,-2 L58,-2 Q66,0 62,4 L36,4 Q28,0 30,-10 Z" fill="#4caf50" stroke="#256b2c" stroke-width="2.5" stroke-linejoin="round"/>
+ <ellipse cx="40" cy="-66" rx="17" ry="16" fill="#58b85e" stroke="#256b2c" stroke-width="3"/>
+ <circle cx="42" cy="-68" r="11" fill="#fff6c2" stroke="#256b2c" stroke-width="2"/>
+ <ellipse cx="45" cy="-68" rx="5" ry="8" fill="#111"/><circle cx="47" cy="-72" r="2.6" fill="#fff"/>
+ <circle cx="52" cy="-36" r="6" fill="#f59aa5" opacity=".7"/>
+ <path d="M30,-30 Q52,-20 66,-34" fill="none" stroke="#256b2c" stroke-width="3" stroke-linecap="round"/>
+</g>`;
+}
+function lilyPad(x, y) {
+  return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="8" rx="62" ry="22" fill="#2f8a4a" stroke="#1f6636" stroke-width="3"/>
+ <path d="M0,8 L62,0 L58,16 Z" fill="#cfeaf8"/>
+ <path d="M0,8 L-40,2 M0,8 L-30,20 M0,8 L10,26 M0,8 L-48,12" stroke="#47a863" stroke-width="2" fill="none"/></g>`;
+}
+
+/* ---------- ants ---------- */
+function ant(x, y, sc, flip) {
+  const f = flip ? -1 : 1;
+  return `<g transform="translate(${x} ${y}) scale(${f * sc} ${sc})">
+  <g fill="none" stroke="#2b1a14" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M-2,4 L-14,16 L-20,30"/><path d="M6,5 L6,20 L4,32"/><path d="M14,4 L26,16 L34,28"/>
+   <path d="M-2,-2 L-14,-14 L-20,-26"/><path d="M6,-4 L8,-18 L12,-28"/><path d="M14,-2 L26,-12 L36,-22"/>
+  </g>
+  <ellipse cx="-34" cy="0" rx="26" ry="17" fill="#3a2418" stroke="#1d0f09" stroke-width="2"/>
+  <ellipse cx="-42" cy="-7" rx="10" ry="5" fill="#fff" opacity=".22"/>
+  <ellipse cx="-6" cy="0" rx="6" ry="5" fill="#2b1a14"/>
+  <ellipse cx="12" cy="0" rx="14" ry="11" fill="#4a2e20" stroke="#1d0f09" stroke-width="2"/>
+  <ellipse cx="8" cy="-5" rx="6" ry="3" fill="#fff" opacity=".22"/>
+  <ellipse cx="44" cy="-1" rx="15" ry="13" fill="#4a2e20" stroke="#1d0f09" stroke-width="2"/>
+  <circle cx="50" cy="-6" r="5" fill="#fff"/><circle cx="52" cy="-6" r="2.6" fill="#111"/><circle cx="53" cy="-7" r="1" fill="#fff"/>
+  <path d="M52,4 Q57,7 60,3" fill="none" stroke="#f0b8a0" stroke-width="2" stroke-linecap="round"/>
+  <path d="M50,-12 Q56,-30 70,-34" fill="none" stroke="#2b1a14" stroke-width="2.4" stroke-linecap="round"/><circle cx="71" cy="-34" r="2.6" fill="#2b1a14"/>
+  <path d="M44,-13 Q44,-34 56,-42" fill="none" stroke="#2b1a14" stroke-width="2.4" stroke-linecap="round"/><circle cx="57" cy="-42" r="2.6" fill="#2b1a14"/>
+ </g>`;
+}
+
+/* ---------- other objects ---------- */
+function shirt(x, y, c) {
+  c = c || "#7cc4ee";
+  return `<g transform="translate(${x} ${y}) scale(1.1)">
+  <path d="M-20,-18 L-9,-24 Q0,-14 9,-24 L20,-18 L30,-2 L17,5 L13,-3 L13,28 L-13,28 L-13,-3 L-17,5 L-30,-2 Z" fill="${c}" stroke="#2f6a8f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M-9,-24 Q0,-14 9,-24" fill="none" stroke="#2f6a8f" stroke-width="2.5"/>
+  <path d="M-13,8 L13,8 M-13,16 L13,16" stroke="#fff" stroke-width="3" opacity=".7"/>
+  </g>`;
+}
+function turtle(x, y, label, dashed) {
+  return `<g transform="translate(${x} ${y})">
+   <ellipse cx="-30" cy="26" rx="11" ry="8" fill="#8cc47a" stroke="#4d8a3d" stroke-width="2"/><ellipse cx="24" cy="28" rx="11" ry="8" fill="#8cc47a" stroke="#4d8a3d" stroke-width="2"/>
+   <path d="M-50,10 L-62,14 L-50,18 Z" fill="#8cc47a" stroke="#4d8a3d" stroke-width="2"/>
+   <ellipse cx="54" cy="-2" rx="16" ry="14" fill="#a3d68f" stroke="#4d8a3d" stroke-width="2.5"/>
+   <circle cx="60" cy="-6" r="4.5" fill="#fff"/><circle cx="61.5" cy="-6" r="2.4" fill="#111"/>
+   <path d="M60,4 Q65,7 68,3" fill="none" stroke="#4d8a3d" stroke-width="2" stroke-linecap="round"/>
+   <path d="M-46,22 Q-48,-26 0,-30 Q48,-26 46,22 Z" fill="#6fae8e" stroke="#3d6f58" stroke-width="3"/>
+   <path d="M-14,-24 L14,-24 L24,-6 L14,12 L-14,12 L-24,-6 Z" fill="#8fc7a6" stroke="#3d6f58" stroke-width="2"/>
+   <path d="M-24,-6 L-40,2 M24,-6 L40,2 M-14,12 L-22,22 M14,12 L22,22 M-14,-24 L-22,-18 M14,-24 L22,-18" stroke="#3d6f58" stroke-width="2" fill="none"/>
+   <rect x="-26" y="-78" width="52" height="40" rx="8" fill="#fff" stroke="${INK}" stroke-width="2.5" ${dashed ? 'stroke-dasharray="6 4"' : ""}/>
+   <text x="0" y="-48" text-anchor="middle" font-size="30" font-weight="600" fill="${INK}">${label}</text></g>`;
+}
+function peanut(x, y, rot) {
+  return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M-24,-2 Q-26,-14 -12,-13 Q-4,-13 0,-8 Q4,-13 12,-13 Q26,-14 24,-2 Q26,10 12,11 Q4,11 0,7 Q-4,11 -12,11 Q-26,10 -24,-2 Z" fill="#dcb072" stroke="#8a6a35" stroke-width="2"/>
+  <g fill="#b88a4a" opacity=".7"><circle cx="-14" cy="-4" r="1.6"/><circle cx="-8" cy="2" r="1.6"/><circle cx="-16" cy="3" r="1.6"/><circle cx="12" cy="-4" r="1.6"/><circle cx="16" cy="3" r="1.6"/><circle cx="8" cy="2" r="1.6"/></g></g>`;
+}
+function duck(x, y) {
+  return `<g transform="translate(${x} ${y})">
+   <path d="M-34,6 Q-40,-4 -28,-8 Q-10,-14 6,-6 Q22,-2 30,-14 Q30,-30 46,-30 Q60,-30 60,-18 Q60,-8 46,-8 Q38,12 10,16 Q-22,20 -34,6 Z" fill="#f7d443" stroke="#b8941a" stroke-width="2.5" stroke-linejoin="round"/>
+   <path d="M-20,2 Q-4,-10 14,2 Q-2,12 -20,2 Z" fill="#eebd2a" stroke="#b8941a" stroke-width="2"/>
+   <path d="M58,-22 Q72,-22 74,-16 Q68,-10 58,-12 Z" fill="#f08a1a" stroke="#b5600d" stroke-width="2"/>
+   <circle cx="50" cy="-24" r="3.4" fill="#111"/><circle cx="51.2" cy="-25.2" r="1.2" fill="#fff"/>
+   <ellipse cx="-34" cy="22" rx="46" ry="5" fill="#fff" opacity="0"/>
+  </g>`;
+}
+function book(x, c) {
+  return `<g><rect x="${x}" y="30" width="50" height="78" rx="4" fill="${c}" stroke="#1f4a5a" stroke-width="3"/>
+  <rect x="${x}" y="30" width="9" height="78" fill="#000" opacity=".18"/>
+  <rect x="${x + 16}" y="42" width="26" height="6" rx="2" fill="#fff" opacity=".85"/><rect x="${x + 16}" y="54" width="18" height="5" rx="2" fill="#fff" opacity=".6"/>
+  <rect x="${x + 4}" y="96" width="42" height="4" fill="#fff" opacity=".4"/></g>`;
+}
+function star(cx, cy, s) {
+  return `<polygon transform="translate(${cx} ${cy}) scale(${s})" points="0,-14 4,-4 15,-4 6,3 9,14 0,7 -9,14 -6,3 -15,-4 -4,-4" fill="#f2b61e" stroke="#c98a05" stroke-width="1.2" stroke-linejoin="round"/>`;
+}
+function rod(x, y, h) {
+  const n = 10, step = h / n;
+  let s = `<rect x="${x}" y="${y}" width="16" height="${h}" fill="#f08a5d" stroke="#a24a25" stroke-width="2"/>`;
+  range(n - 1).forEach((i) => (s += `<line x1="${x}" y1="${y + step * (i + 1)}" x2="${x + 16}" y2="${y + step * (i + 1)}" stroke="#a24a25" stroke-width="1.2"/>`));
+  return s;
+}
+function unitCube(x, y, c) {
+  c = c || "#f6d24a";
+  return `<rect x="${x}" y="${y}" width="16" height="16" fill="${c}" stroke="#a88a12" stroke-width="2"/><rect x="${x + 2}" y="${y + 2}" width="6" height="3" fill="#fff" opacity=".5"/>`;
+}
+function baseten(x, tens, ones, label) {
+  let s = "";
+  range(tens).forEach((i) => (s += rod(x + 6 + i * 20, 20, 120)));
+  range(ones).forEach((i) => (s += unitCube(x + 6 + tens * 20 + 12 + (i % 2) * 20, 22 + Math.floor(i / 2) * 20)));
+  s += `<path d="M${x} 142 Q${x + 80} 164 ${x + 160} 142" stroke="#667" fill="none" stroke-width="2"/>`;
+  s += `<text x="${x + 80}" y="192" text-anchor="middle" font-size="28" fill="${INK}">${label}</text>`;
+  return s;
+}
+
+/* ---------- picture catalogue ---------- */
+const PICS = {
+  text: (...t) => {
+    const str = t.join(":").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    return svg(460, 90, `<text x="230" y="64" text-anchor="middle" font-size="58" fill="${INK}" font-family="Georgia, serif">${str}</text>`);
+  },
+
+  models58: () =>
+    svg(560, 210, baseten(20, 5, 8, "58") + `<rect x="250" y="64" width="40" height="40" rx="5" fill="#fff" stroke="#8a9aa8" stroke-width="3"/>` + baseten(340, 5, 8, "58")),
+
+  frog: (n) => {
+    let s = "";
+    range(5).forEach((i) => {
+      const cx = 70 + i * 115;
+      s += lilyPad(cx, 150);
+      s += `<rect x="${cx - 22}" y="168" width="44" height="30" rx="6" fill="#fff" stroke="#7b90a6" stroke-width="2"/><text x="${cx}" y="191" text-anchor="middle" font-size="24" font-weight="600" fill="${INK}">${i + 1}</text>`;
+    });
+    s += frogShape(70 + (n - 1) * 115, 150);
+    return svg(640, 215, `<rect width="640" height="215" fill="#cfeaf8"/><rect y="150" width="640" height="65" fill="#a9d8ef"/>${s}`);
+  },
+
+  parade: () => {
+    const flags = range(11).map((i) => `<polygon points="${10 + i * 40},30 ${40 + i * 40},30 ${25 + i * 40},58" fill="${["#e55", "#fc3", "#4ae", "#e9a", "#6c6"][i % 5]}" stroke="#fff" stroke-width="1"/>`).join("");
+    const balloons = [[70, 140, "#e55"], [110, 120, "#fc3"], [350, 130, "#4ae"], [390, 150, "#e9a"]].map(([x, y, c]) => `<line x1="${x}" y1="${y + 20}" x2="${x + (x < 200 ? 30 : -30)}" y2="235" stroke="#777"/><ellipse cx="${x}" cy="${y}" rx="18" ry="22" fill="${c}" stroke="#0003" stroke-width="1.5"/><ellipse cx="${x - 6}" cy="${y - 8}" rx="4" ry="6" fill="#fff" opacity=".5"/>`).join("");
+    return svg(440, 260,
+      `<rect width="440" height="260" fill="#e8f5ff"/><path d="M0,30 Q220,60 440,30" stroke="#444" stroke-width="2" fill="none"/>${flags}
+       <rect y="230" width="440" height="30" fill="#cfd8dc"/>${balloons}
+       <line x1="258" y1="100" x2="258" y2="235" stroke="#8a5a2a" stroke-width="5"/><path d="M258,100 L312,114 L258,130 Z" fill="#e53935" stroke="#a02020" stroke-width="2"/>
+       <path d="M190,232 L210,150 Q220,140 230,150 L250,232 Z" fill="#f6c844" stroke="#b58a12" stroke-width="3" stroke-linejoin="round"/>
+       <rect x="203" y="228" width="12" height="14" fill="#f3c9a5"/><rect x="224" y="228" width="12" height="14" fill="#f3c9a5"/>
+       <path d="M212,160 L202,208" stroke="#f3c9a5" stroke-width="9" stroke-linecap="round"/><path d="M228,160 L238,208" stroke="#f3c9a5" stroke-width="9" stroke-linecap="round"/>
+       ${kidHead(220, 125, "#5a3320", true)}`);
+  },
+
+  students: () => {
+    const hair = ["#3b2314", "#d9a441", "#111", "#8a4a22", "#c0392b", "#222"];
+    const shirt = ["#4aa3df", "#e56b6b", "#7ac36a", "#f2b632", "#a07ad8", "#ef8fb0"];
+    let out = `<rect width="530" height="210" fill="#f3ecd9"/>`;
+    range(2).forEach((r) => {
+      const oy = r * 100;
+      range(6).forEach((i) => {
+        const k = r * 6 + i, x = 50 + i * 82;
+        out += `<rect x="${x - 16}" y="${oy + 46}" width="32" height="36" rx="10" fill="${shirt[(i + r * 2) % 6]}" stroke="#0003" stroke-width="1.5"/>`;
+        out += `<rect x="${x - 26}" y="${oy + 70}" width="52" height="30" rx="5" fill="#d9b86a" stroke="#8a7125" stroke-width="2.5"/><rect x="${x - 20}" y="${oy + 75}" width="40" height="6" fill="#fff" opacity=".35"/>`;
+        out += kidHead(x, oy + 32, hair[(i + r * 3) % 6], (i + r) % 2 === 0);
+      });
+    });
+    return svg(530, 210, out);
+  },
+
+  flowers: (total, crossed) => {
+    let s = `<rect y="105" width="520" height="35" fill="#8bc46a"/>`;
+    range(total).forEach((i) => {
+      const x = 34 + i * 49, gone = i >= total - crossed;
+      s += `<g opacity="${gone ? 0.4 : 1}"><line x1="${x}" y1="105" x2="${x}" y2="62" stroke="#3a8a3a" stroke-width="4"/>
+        <path d="M${x},96 Q${x + 14},84 ${x + 18},90 Q${x + 10},100 ${x},96 Z" fill="#4caf50"/>
+        ${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="${x}" cy="48" rx="7" ry="11" transform="rotate(${a} ${x} 58)" fill="${i % 2 ? "#f06292" : "#f5a623"}" stroke="#0002"/>`).join("")}
+        <circle cx="${x}" cy="58" r="6" fill="#ffeb3b" stroke="#c9a200"/></g>`;
+      if (gone) s += `<line x1="${x - 18}" y1="30" x2="${x + 18}" y2="112" stroke="#d32f2f" stroke-width="4"/><line x1="${x + 18}" y1="30" x2="${x - 18}" y2="112" stroke="#d32f2f" stroke-width="4"/>`;
+    });
+    return svg(520, 140, `<rect width="520" height="140" fill="#dff1fb"/>${s}`);
+  },
+
+  turtles: () =>
+    svg(560, 150, `<rect width="560" height="150" fill="#d9f0f7"/><rect y="118" width="560" height="32" fill="#f1e2b5"/>` +
+      turtle(70, 100, "4") + turtle(200, 100, "3") + turtle(330, 100, "2") + turtle(460, 100, "?", true)),
+
+  numcards: () => {
+    const spots = [
+      [[40, 54]],
+      [[22, 40], [58, 70]],
+      [[40, 30], [20, 70], [60, 70]],
+      [[20, 38], [60, 38], [20, 74], [60, 74]],
+      [[20, 34], [60, 34], [40, 54], [20, 76], [60, 76]],
+    ];
+    const cols = ["#4fc3f7", "#ab7df0", "#ef6c5a", "#66bb6a", "#ffb74d"];
+    let s = "";
+    spots.forEach((arr, i) => {
+      const x = i * 104;
+      s += `<rect x="${x + 4}" y="4" width="96" height="120" rx="10" fill="#fff" stroke="#6b7a90" stroke-width="2.5"/>`;
+      s += `<text x="${x + 52}" y="30" text-anchor="middle" font-size="22" font-weight="600" fill="${INK}">${i + 1}</text>`;
+      arr.forEach(([a, b]) => (s += `<rect x="${x + a + 6}" y="${b + 20}" width="20" height="20" rx="3" fill="${cols[i]}" stroke="#0004" stroke-width="1.5"/><rect x="${x + a + 9}" y="${b + 23}" width="7" height="4" fill="#fff" opacity=".55"/>`));
+    });
+    return svg(524, 130, s);
+  },
+
+  ants: (n) => {
+    const spots = [[90, 80, .6, 0], [230, 60, .55, 1], [360, 100, .62, 0], [500, 70, .58, 1], [640, 95, .6, 0], [160, 170, .6, 1], [300, 185, .55, 0], [440, 175, .62, 1], [580, 190, .58, 0], [730, 150, .55, 1], [40, 120, .5, 0], [770, 60, .5, 1]];
+    return svg(820, 240, `<rect width="820" height="240" fill="#e9dcc3"/><g fill="#d8c8a6"><circle cx="40" cy="30" r="6"/><circle cx="780" cy="40" r="5"/><circle cx="120" cy="225" r="5"/><circle cx="700" cy="215" r="7"/></g>` + spots.slice(0, n).map((a) => ant(...a)).join(""));
+  },
+
+  shirts: (n) => {
+    const layouts = { 1: [[100, 70]], 2: [[62, 70], [138, 70]], 3: [[50, 40], [150, 40], [100, 110]], 4: [[55, 40], [145, 40], [55, 112], [145, 112]] };
+    const cols = ["#7cc4ee", "#f4a261", "#9ad17a", "#e98ab5"];
+    return svg(200, 160, layouts[n].map(([x, y], i) => shirt(x, y, cols[i])).join(""));
+  },
+
+  pool: (n) => {
+    let s = `<rect x="6" y="6" width="528" height="200" rx="12" fill="#6fc8ec" stroke="#2a86ad" stroke-width="4"/>`;
+    for (let r = 0; r < 4; r++) s += `<line x1="6" y1="${50 + r * 45}" x2="534" y2="${50 + r * 45}" stroke="#fff" stroke-width="2" opacity=".25"/>`;
+    const spots = [[80, 70], [170, 130], [260, 70], [350, 135], [440, 80], [490, 145]];
+    const hair = ["#3b2314", "#d9a441", "#111", "#8a4a22", "#c0392b", "#222"];
+    const suit = ["#ef5350", "#ffca28", "#66bb6a", "#ab47bc", "#42a5f5", "#ff7043"];
+    spots.slice(0, n).forEach(([x, y], i) => {
+      s += `<ellipse cx="${x}" cy="${y + 26}" rx="22" ry="12" fill="${suit[i]}" stroke="#0003" stroke-width="1.5"/>` + kidHead(x, y, hair[i], i % 2 === 0);
+      s += `<ellipse cx="${x}" cy="${y + 30}" rx="34" ry="8" fill="#9fdcf3" opacity=".85" stroke="#fff" stroke-width="2"/>`;
+    });
+    return svg(540, 212, s);
+  },
+
+  bags: () => {
+    let s = "";
+    range(5).forEach((i) => {
+      const x = 60 + i * 110;
+      s += `<path d="M${x - 44},180 L${x - 38},70 L${x + 38},70 L${x + 44},180 Z" fill="#d2a46a" stroke="#8a6532" stroke-width="3"/>`;
+      s += `<path d="M${x - 38},70 L${x - 28},58 L${x + 28},58 L${x + 38},70" fill="#c28f52" stroke="#8a6532" stroke-width="2.5"/>`;
+      [[-18, 90], [8, 96], [-6, 120], [20, 124], [-24, 134]].forEach(([a, b]) => (s += apple(x + a, b, 13)));
+      s += `<text x="${x}" y="204" text-anchor="middle" font-size="18" font-weight="bold" fill="${INK}">5 apples</text>`;
+    });
+    return svg(580, 214, s);
+  },
+
+  peanuts: (n) => {
+    let s = `<ellipse cx="240" cy="120" rx="220" ry="48" fill="#fff" stroke="#9aa5b1" stroke-width="3"/><ellipse cx="240" cy="116" rx="190" ry="36" fill="#f3f3f3"/>`;
+    const spots = [[110, 100, 15], [160, 92, -10], [210, 100, 25], [260, 90, -20], [310, 100, 10], [360, 94, -15], [135, 130, -25], [190, 134, 12], [245, 128, -8], [300, 134, 20], [355, 128, -12]];
+    spots.slice(0, n).forEach(([x, y, r]) => (s += peanut(x, y, r)));
+    return svg(480, 175, s);
+  },
+
+  ducks: (n) => {
+    let s = `<rect width="500" height="190" fill="#bfe6f7"/><path d="M0,60 Q30,50 60,60 T120,60 T180,60 T240,60 T300,60 T360,60 T420,60 T480,60 T540,60" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>`;
+    range(n).forEach((i) => {
+      const x = 62 + (i % 4) * 112, y = i < 4 ? 70 : 148;
+      s += duck(x, y);
+      s += `<path d="M${x - 40},${y + 18} Q${x - 20},${y + 26} ${x},${y + 18} T${x + 50},${y + 18}" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`;
+    });
+    return svg(500, 190, s);
+  },
+
+  books: (n, crossed) => {
+    const cols = ["#3fb6b0", "#e86a5b", "#5b8def", "#f2b632", "#8e6fd1"];
+    let s = `<rect x="10" y="108" width="400" height="10" fill="#9a6b3a" stroke="#5e4021" stroke-width="2"/>`;
+    range(n).forEach((i) => {
+      const x = 28 + i * 72, gone = i >= n - crossed;
+      s += `<g opacity="${gone ? 0.4 : 1}" transform="translate(0 0)">${book(x, cols[i % 5])}</g>`;
+      if (gone) s += `<line x1="${x - 6}" y1="22" x2="${x + 56}" y2="116" stroke="#d32f2f" stroke-width="5"/><line x1="${x + 56}" y1="22" x2="${x - 6}" y2="116" stroke="#d32f2f" stroke-width="5"/>`;
+    });
+    return svg(420, 130, s);
+  },
+
+  cubes: (tens, ones) => {
+    let s = "";
+    range(tens).forEach((i) => (s += rod(40 + i * 24, 10, 130)));
+    range(ones).forEach((i) => (s += unitCube(40 + tens * 24 + 30 + (i % 2) * 22, 118 - Math.floor(i / 2) * 22)));
+    return svg(240, 215, `<g transform="scale(1.5)">${s}</g>`);
+  },
+
+  shape: (name) => {
+    if (name === "square") return svg(160, 120, `<rect x="30" y="10" width="100" height="100" fill="none" stroke="#1d46d6" stroke-width="5"/>`);
+    if (name === "triangle") return svg(160, 120, `<polygon points="80,10 135,110 25,110" fill="none" stroke="#d62d2d" stroke-width="5"/>`);
+    return svg(160, 120, `<circle cx="80" cy="60" r="50" fill="none" stroke="#1d46d6" stroke-width="5"/>`);
+  },
+
+  stars: (rows, cols) => {
+    let s = "";
+    range(rows).forEach((r) => {
+      s += `<rect x="10" y="${10 + r * 52}" width="${cols * 46 + 14}" height="44" rx="6" fill="#fff8e1" stroke="#a58a3a" stroke-width="2"/>`;
+      range(cols).forEach((c) => (s += star(34 + c * 46, 32 + r * 52, 1.2)));
+    });
+    return svg(cols * 46 + 34, rows * 52 + 20, s);
+  },
+
+  tenframe: (a, b) => {
+    let s = "";
+    range(10).forEach((i) => {
+      s += `<rect x="${10 + (i % 5) * 44}" y="${10 + Math.floor(i / 5) * 44}" width="44" height="44" fill="#fff" stroke="#556" stroke-width="1.5"/>`;
+    });
+    range(Math.min(a, 10)).forEach((i) => (s += dot(32 + (i % 5) * 44, 32 + Math.floor(i / 5) * 44, "#b04ad0")));
+    range(b).forEach((i) => (s += dot(32 + i * 40, 125, "#e8e48a")));
+    return svg(240, 150, s);
+  },
+};
+
+function renderPic(spec) {
+  if (!spec) return "";
+  const parts = String(spec).split(":");
+  const f = PICS[parts[0]];
+  if (!f) return "";
+  const args = parts.slice(1).map((x) => (x !== "" && !isNaN(x) ? Number(x) : x));
+  return f(...args);
+}
+
+</script>
+<script>
+// Starter questions typed from the photos. "correct" is the index (0-2) of the right answer.
+// "pic" and answers starting with "@" are drawings (see pics.js).
+// REVIEW notes: questions 13 and 20 had no visible answer choices in the photos.
+const SEED_QUESTIONS = [
+  { text: "Look at the models. Which symbol goes in the box to correctly compare the numbers 58 and 58?",
+    pic: "models58", answers: [">", "<", "="], correct: 2 },
+  { text: "A frog is on 5. He jumps back 3 spaces. What number does he land on?",
+    pic: "frog:5", answers: ["2", "5", "3"], correct: 0 },
+  { text: "Rosa gets dressed to go to a parade. How long does it likely take for Rosa to get dressed?",
+    pic: "parade", answers: ["10 days", "10 minutes", "10 hours"], correct: 1 },
+  { text: "How many students are there in all?",
+    pic: "students", answers: ["12", "14", "10"], correct: 0 },
+  { text: "There are 10 flowers in the garden. Jill picks 7 flowers. How many flowers are left in the garden?",
+    pic: "flowers:10:7", answers: ["7", "4", "3"], correct: 2 },
+  { text: "Which number comes next?",
+    pic: "text:4, 5, 6, □", answers: ["8", "7", "5"], correct: 1 },
+  { text: "Count back. What is the missing number?",
+    pic: "turtles", answers: ["5", "1", "2"], correct: 1 },
+  { text: "Which picture shows 6 + 4?",
+    pic: "", answers: ["@tenframe:5:4", "@tenframe:6:4", "@tenframe:7:4"], correct: 1 },
+  { text: "What number is 1 more than 3?",
+    pic: "numcards", answers: ["4", "5", "2"], correct: 0 },
+  { text: "Subtract.",
+    pic: "text:10 − 3 = □", answers: ["3", "6", "7"], correct: 2 },
+  { text: "Count the ants. How many ants are there?",
+    pic: "ants:10", answers: ["9", "10", "8"], correct: 1 },
+  { text: "Click on the group with 2 shirts.",
+    pic: "", answers: ["@shirts:2", "@shirts:3", "@shirts:4"], correct: 0 },
+  { text: "There are 6 children in the pool. Then, 3 children get out of the pool. How many children are left in the pool?",
+    pic: "pool:6", answers: ["3", "9", "4"], correct: 0 },
+  { text: "Each bag has 5 apples. How many apples are there in all?",
+    pic: "bags", answers: ["25", "50", "30"], correct: 0 },
+  { text: "Marlena has 11 peanuts. She gives 2 to Olivia. How many peanuts does Marlena have left?",
+    pic: "peanuts:11", answers: ["8", "10", "9"], correct: 2 },
+  { text: "There are 8 ducks. Then 5 ducks swim away. How many ducks are there now?",
+    pic: "ducks:8", answers: ["5", "4", "3"], correct: 2 },
+  { text: "There are 5 books. Max takes 1 book. Which subtraction problem shows how many books are left?",
+    pic: "books:5:1", answers: ["5 − 3", "5 − 2", "5 − 1"], correct: 2 },
+  { text: "Which number is shown by the cubes?",
+    pic: "cubes:1:2", answers: ["30", "3", "12"], correct: 2 },
+  { text: "Click on the triangle.",
+    pic: "", answers: ["@shape:square", "@shape:triangle", "@shape:circle"], correct: 1 },
+  { text: "Count by 10s. How many stars are there in all?",
+    pic: "stars:3:10", answers: ["20", "30", "40"], correct: 1 }
+];
+
+</script>
+<script>
+const KEY = "practiceTestQuestionsV2";
+const GATE_WORD = "Teacher";
+let questions = [];
+let editingIndex = null;
+let pendingImage = "";
+let current = 0, firstTryCorrect = 0, answeredWrongThisQ = false;
+let state = { role: null, view: "student", current: 0, firstTry: 0, studentName: "", picks: [], startedAt: "", panel: "questions" };
+const RKEY = "practiceTestResultsV1";
+
+const $ = (id) => document.getElementById(id);
+
+/* ---------- session state (cleared when the browser session ends) ---------- */
+const sess = {
+  async get() {
+    try { if (chrome.storage && chrome.storage.session) { const r = await chrome.storage.session.get("state"); return r.state || {}; } } catch (e) {}
+    try { return JSON.parse(sessionStorage.getItem("state") || "{}"); } catch (e) { return {}; }
+  },
+  async set(s) {
+    try { if (chrome.storage && chrome.storage.session) { await chrome.storage.session.set({ state: s }); return; } } catch (e) {}
+    try { sessionStorage.setItem("state", JSON.stringify(s)); } catch (e) {}
+  },
+};
+function saveState() { sess.set(state); }
+
+/* ---------- questions ---------- */
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    questions = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(SEED_QUESTIONS));
+  } catch (e) {
+    questions = JSON.parse(JSON.stringify(SEED_QUESTIONS));
+  }
+  if (!localStorage.getItem(KEY)) save();
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(questions)); }
+
+/* ---------- screens ---------- */
+function showScreen(name) {
+  ["landing", "namepage", "gate", "student", "teacher"].forEach((s) => ($(s).hidden = s !== name));
+  $("nav").hidden = !state.role;
+  const teacher = state.role === "teacher";
+  $("tab-student").hidden = !teacher;
+  $("tab-teacher").hidden = !teacher;
+  $("tab-student").classList.toggle("active", name === "student");
+  $("tab-teacher").classList.toggle("active", name === "teacher");
+}
+
+function showLanding() {
+  state = { role: null, view: "student", current: 0, firstTry: 0, studentName: "", picks: [], startedAt: "", panel: "questions" };
+  saveState();
+  showScreen("landing");
+}
+$("role-student").onclick = () => { $("name-input").value = ""; $("name-msg").textContent = ""; showScreen("namepage"); $("name-input").focus(); };
+$("name-back").onclick = showLanding;
+function tryName() {
+  const n = $("name-input").value.trim();
+  if (!n) { $("name-msg").textContent = "Please type your name."; return; }
+  state.role = "student"; state.view = "student"; state.studentName = n; saveState(); startQuiz(false);
+}
+$("name-go").onclick = tryName;
+$("name-input").onkeydown = (e) => { if (e.key === "Enter") tryName(); };
+$("role-teacher").onclick = () => { $("gate-input").value = ""; $("gate-msg").textContent = ""; showScreen("gate"); $("gate-input").focus(); };
+$("gate-back").onclick = showLanding;
+function tryGate() {
+  if ($("gate-input").value.trim() === GATE_WORD) {
+    state.role = "teacher"; state.view = "teacher"; saveState(); showTeacher();
+  } else {
+    $("gate-msg").textContent = "Please type the word Teacher, with a capital T.";
+    $("gate-input").select();
+  }
+}
+$("gate-go").onclick = tryGate;
+$("gate-input").onkeydown = (e) => { if (e.key === "Enter") tryGate(); };
+$("switch-user").onclick = showLanding;
+$("tab-student").onclick = () => { state.view = "student"; saveState(); startQuiz(false); };
+$("tab-teacher").onclick = () => { state.view = "teacher"; saveState(); showTeacher(); };
+
+function showTeacher() { showScreen("teacher"); setPanel(state.panel || "questions"); }
+function setPanel(p) {
+  state.panel = p; saveState();
+  $("panel-questions").hidden = p !== "questions";
+  $("panel-results").hidden = p !== "results";
+  $("nav-questions").classList.toggle("active", p === "questions");
+  $("nav-results").classList.toggle("active", p === "results");
+  if (p === "questions") renderList(); else renderResults();
+}
+$("nav-questions").onclick = () => setPanel("questions");
+$("nav-results").onclick = () => setPanel("results");
+
+/* ---------- student mode ---------- */
+function startQuiz(resume) {
+  showScreen("student");
+  $("done").hidden = true;
+  if (resume && state.current < questions.length) { current = state.current; firstTryCorrect = state.firstTry || 0; if (!state.picks) state.picks = []; }
+  else { current = 0; firstTryCorrect = 0; state.picks = []; state.startedAt = new Date().toISOString(); }
+  state.current = current; state.firstTry = firstTryCorrect; saveState();
+  if (!questions.length) {
+    $("quiz").hidden = true; $("empty").hidden = false;
+    $("progress-bar").style.width = "0"; $("progress-text").textContent = "";
+    return;
+  }
+  $("empty").hidden = true; $("quiz").hidden = false;
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = questions[current];
+  answeredWrongThisQ = false;
+  $("q-text").textContent = q.text;
+  $("q-visual").textContent = q.visual || "";
+  $("q-pic").innerHTML = renderPic(q.pic);
+  const img = $("q-img");
+  if (q.image) { img.src = q.image; img.hidden = false; } else { img.hidden = true; img.removeAttribute("src"); }
+  $("picarea").hidden = !(q.pic || q.image || q.visual);
+  $("feedback").textContent = ""; $("feedback").className = "";
+  $("next").hidden = true;
+  const box = $("choices"); box.innerHTML = "";
+  q.answers.forEach((a, i) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    const drawn = a.startsWith("@") ? renderPic(a.slice(1)) : "";
+    if (drawn) { b.innerHTML = drawn; b.classList.add("pic"); } else b.textContent = a;
+    b.onclick = () => pick(i, b);
+    box.appendChild(b);
+  });
+  $("progress-bar").style.width = (current / questions.length * 100) + "%";
+  $("progress-text").textContent = (state.role === "student" && state.studentName ? state.studentName + " · " : "") + `Question ${current + 1} of ${questions.length}`;
+}
+
+$("speak").onclick = () => {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(questions[current].text);
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+};
+
+function pick(i, btn) {
+  const q = questions[current];
+  const fb = $("feedback");
+  if (state.role === "student") {
+    const a = q.answers[i];
+    state.picks.push({ q: current + 1, question: q.text, selected: a.startsWith("@") ? "Picture choice " + (i + 1) : a, correct: i === q.correct });
+    saveState();
+  }
+  if (i === q.correct) {
+    btn.classList.add("right");
+    fb.textContent = "Right! 🎉"; fb.className = "right";
+    document.querySelectorAll(".choice").forEach((b) => (b.disabled = true));
+    if (!answeredWrongThisQ) firstTryCorrect++;
+    $("next").textContent = current === questions.length - 1 ? "Finish" : "Next →";
+    $("next").hidden = false;
+    state.firstTry = firstTryCorrect; saveState();
+  } else {
+    answeredWrongThisQ = true;
+    btn.classList.add("wrong"); btn.disabled = true;
+    fb.textContent = "Try again 🙂"; fb.className = "wrong";
+  }
+}
+
+$("next").onclick = () => {
+  if (current < questions.length - 1) {
+    current++; state.current = current; state.firstTry = firstTryCorrect; saveState(); showQuestion();
+  } else finish();
+};
+
+function finish() {
+  $("quiz").hidden = true; $("done").hidden = false;
+  $("progress-bar").style.width = "100%";
+  $("score").textContent = `You got ${firstTryCorrect} out of ${questions.length} on the first try!`;
+  state.current = questions.length; saveState();
+  if (state.role === "student" && state.studentName) recordRun();
+}
+$("restart").onclick = () => startQuiz(false);
+
+/* ---------- teacher mode ---------- */
+function renderList() {
+  $("count").textContent = questions.length;
+  const ol = $("list"); ol.innerHTML = "";
+  questions.forEach((q, i) => {
+    const li = document.createElement("li");
+    const t = document.createElement("div");
+    t.textContent = q.text;
+    li.appendChild(t);
+    if (q.image) { const im = document.createElement("img"); im.src = q.image; im.className = "q-thumb"; li.appendChild(im); }
+    const a = document.createElement("div");
+    q.answers.forEach((ans, k) => {
+      const s = document.createElement("span");
+      s.textContent = (k ? "  |  " : "") + (ans.startsWith("@") ? "[picture]" : ans);
+      if (k === q.correct) s.className = "q-ans";
+      a.appendChild(s);
+    });
+    li.appendChild(a);
+    const act = document.createElement("div"); act.className = "q-actions";
+    const e = document.createElement("button"); e.textContent = "Edit"; e.onclick = () => editQuestion(i);
+    const d = document.createElement("button"); d.textContent = "Delete";
+    d.onclick = () => { if (confirm("Delete this question?")) { questions.splice(i, 1); save(); renderList(); } };
+    act.append(e, d); li.appendChild(act);
+    ol.appendChild(li);
+  });
+}
+
+function clearForm() {
+  editingIndex = null; pendingImage = "";
+  ["f-text", "f-visual", "f-a0", "f-a1", "f-a2"].forEach((id) => ($(id).value = ""));
+  $("f-file").value = ""; $("f-correct").value = "0";
+  $("form-title").textContent = "Add a question";
+  $("f-cancel").hidden = true;
+}
+
+function editQuestion(i) {
+  const q = questions[i]; editingIndex = i; pendingImage = q.image || "";
+  $("f-text").value = q.text; $("f-visual").value = q.visual || "";
+  q.answers.forEach((a, k) => ($("f-a" + k).value = a));
+  $("f-correct").value = String(q.correct);
+  $("form-title").textContent = "Edit question " + (i + 1);
+  $("f-cancel").hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("f-file").onchange = (ev) => {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => (pendingImage = r.result);
+  r.readAsDataURL(f);
+};
+
+$("f-save").onclick = () => {
+  const text = $("f-text").value.trim();
+  const answers = [0, 1, 2].map((k) => $("f-a" + k).value.trim());
+  if (!text || answers.some((a) => !a)) { alert("Please fill in the question and all three answers."); return; }
+  const q = { text, visual: $("f-visual").value.trim(), answers, correct: Number($("f-correct").value) };
+  if (editingIndex !== null && questions[editingIndex].pic) q.pic = questions[editingIndex].pic;
+  if (pendingImage) q.image = pendingImage;
+  if (editingIndex === null) questions.push(q); else questions[editingIndex] = q;
+  try { save(); } catch (e) { alert("Couldn't save (the picture may be too big). Try a smaller picture."); return; }
+  clearForm(); renderList();
+};
+$("f-cancel").onclick = clearForm;
+
+$("reset-seed").onclick = () => {
+  if (confirm("Replace everything with the starter questions?")) {
+    questions = JSON.parse(JSON.stringify(SEED_QUESTIONS)); save(); clearForm(); renderList();
+  }
+};
+$("clear-all").onclick = () => {
+  if (confirm("Delete ALL questions?")) { questions = []; save(); renderList(); }
+};
+
+/* ---------- results ---------- */
+function loadResults() { try { return JSON.parse(localStorage.getItem(RKEY) || "[]"); } catch (e) { return []; } }
+function saveResults(r) { localStorage.setItem(RKEY, JSON.stringify(r)); }
+function recordRun() {
+  const runs = loadResults();
+  runs.push({ id: Date.now(), name: state.studentName, startedAt: state.startedAt, completedAt: new Date().toISOString(), firstTry: firstTryCorrect, total: questions.length, picks: state.picks || [] });
+  try { saveResults(runs); } catch (e) {}
+}
+const pad2 = (n) => String(n).padStart(2, "0");
+function fmt(iso) {
+  const d = new Date(iso); if (isNaN(d)) return "";
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+}
+function renderResults() {
+  const runs = loadResults().slice().reverse();
+  $("res-empty").hidden = runs.length > 0;
+  $("res-table").hidden = runs.length === 0;
+  const body = $("res-body"); body.innerHTML = "";
+  runs.forEach((r) => {
+    const tr = document.createElement("tr");
+    [r.name, fmt(r.startedAt), fmt(r.completedAt), `${r.firstTry} of ${r.total}`, String(r.picks.length)].forEach((t) => {
+      const td = document.createElement("td"); td.textContent = t; tr.appendChild(td);
+    });
+    const td = document.createElement("td");
+    const del = document.createElement("button"); del.textContent = "Delete"; del.className = "plain"; del.style.margin = "0";
+    del.onclick = () => { if (confirm("Delete this result?")) { saveResults(loadResults().filter((x) => x.id !== r.id)); renderResults(); } };
+    td.appendChild(del); tr.appendChild(td);
+    body.appendChild(tr);
+  });
+}
+function csvCell(v) { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+$("export-csv").onclick = () => {
+  const runs = loadResults();
+  if (!runs.length) { alert("There are no results to export yet."); return; }
+  const rows = [["Student", "Test Started", "Test Completed", "Question Number", "Question", "Attempt", "Selected Answer", "Correct"]];
+  runs.forEach((r) => {
+    const counts = {};
+    r.picks.forEach((p) => {
+      counts[p.q] = (counts[p.q] || 0) + 1;
+      rows.push([r.name, fmt(r.startedAt), fmt(r.completedAt), p.q, p.question, counts[p.q], p.selected, p.correct ? "Yes" : "No"]);
+    });
+  });
+  const csv = "\ufeff" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n");
+  const d = new Date();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `practice-test-results-${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+};
+$("clear-results").onclick = () => {
+  if (confirm("Delete ALL saved practice test results on this device?")) { saveResults([]); renderResults(); }
+};
+
+/* ---------- start ---------- */
+(async function init() {
+  load();
+  const s = await sess.get();
+  if (s && s.role === "student" && s.studentName) { state = Object.assign(state, s); startQuiz(true); }
+  else if (s && s.role === "teacher") {
+    state = Object.assign(state, s);
+    if (state.view === "student") startQuiz(true); else showTeacher();
+  } else showLanding();
+})();
+
+</script>
+</body>
+</html>
