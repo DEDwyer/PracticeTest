@@ -160,10 +160,19 @@ input, textarea, select {
  font-family: ui-monospace, monospace; font-size: 13px;
  white-space: pre-wrap; word-break: break-word; min-height: 44px;
 }
+.len-list { display: flex; flex-direction: column; gap: 12px; }
+.len-btn {
+ display: flex; justify-content: space-between; align-items: center; width: 100%;
+ padding: 16px 20px; border-radius: 14px; border: 2px solid #b8cfe8;
+ background: #fff; color: #1b2a49; font: inherit; cursor: pointer; text-align: left;
+}
+.len-btn:hover { background: #dcecf8; border-color: #0a6fc0; }
+.len-title { font-size: 22px; font-weight: 600; }
+.len-sub { font-size: 15px; color: #4a6282; font-weight: 500; }
 @media (max-width: 800px) { .tlayout { flex-direction: column; } #tside { width: 100%; } }
 
 </style>
-</head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
 <header>
  <h1>Practice Test</h1>
@@ -205,6 +214,30 @@ input, textarea, select {
  <div class="btns">
  <button id="name-back" class="pill light">Back</button>
  <button id="name-go" class="pill">Start</button>
+ </div>
+ </div>
+</main>
+
+<main id="lengthpage" class="center" hidden>
+ <div class="gate-card">
+ <h2>How many questions?</h2>
+ <p id="length-ask">Choose your test length to begin.</p>
+ <div class="len-list">
+ <button id="len-15" class="len-btn" type="button">
+  <span class="len-title">15 questions</span>
+  <span id="len-15-sub" class="len-sub"></span>
+ </button>
+ <button id="len-30" class="len-btn" type="button">
+  <span class="len-title">30 questions</span>
+  <span id="len-30-sub" class="len-sub"></span>
+ </button>
+ <button id="len-all" class="len-btn" type="button">
+  <span class="len-title">All questions</span>
+  <span id="len-all-sub" class="len-sub"></span>
+ </button>
+ </div>
+ <div class="btns" style="margin-top:16px">
+ <button id="length-back" class="pill light" type="button">Back</button>
  </div>
  </div>
 </main>
@@ -712,16 +745,17 @@ const SEED_QUESTIONS = [
 
 </script>
 <script>
-const APP_VERSION = "v0.0.6";
+const APP_VERSION = "v0.0.7";
 const KEY = "practiceTestQuestionsV2";
 const CKEY = "practiceTestClassCodeV1";
 const GATE_WORD = "Teacher";
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyyrEV7p_VPLGnQWONCDZLb1pR9Wcu1QoUesuEQdsYci5YEiBkeNQMOpmth4bBe_NiX/exec";
 let questions = [];
+let activeQuestions = [];
 let editingIndex = null;
 let pendingImage = "";
 let current = 0, firstTryCorrect = 0, questionAnswered = false;
-let state = { classCode: "", role: null, view: "student", current: 0, firstTry: 0, studentName: "", picks: [], startedAt: "", panel: "questions" };
+let state = { classCode: "", role: null, view: "student", current: 0, firstTry: 0, studentName: "", picks: [], startedAt: "", panel: "questions", testLength: "", questionIndices: [] };
 let lastPayload = null;
 const RKEY = "practiceTestResultsV1";
 
@@ -774,7 +808,7 @@ function save() { localStorage.setItem(KEY, JSON.stringify(questions)); }
 
 /* ---------- screens ---------- */
 function showScreen(name) {
- ["codepage", "landing", "namepage", "gate", "student", "teacher"].forEach((s) => ($(s).hidden = s !== name));
+ ["codepage", "landing", "namepage", "lengthpage", "gate", "student", "teacher"].forEach((s) => ($(s).hidden = s !== name));
  const hasCode = Boolean(getClassCode());
  $("nav").hidden = !hasCode && !state.role;
  const teacher = state.role === "teacher";
@@ -782,7 +816,7 @@ function showScreen(name) {
  $("tab-teacher").hidden = !teacher;
  $("switch-user").hidden = !state.role;
  $("change-code").hidden = !hasCode || name === "codepage";
- $("tab-student").classList.toggle("active", name === "student");
+ $("tab-student").classList.toggle("active", name === "student" || (teacher && name === "lengthpage"));
  $("tab-teacher").classList.toggle("active", name === "teacher");
  $("version-badge").hidden = name !== "landing" && name !== "codepage";
 }
@@ -836,25 +870,45 @@ $("code-input").onkeydown = (e) => { if (e.key === "Enter") tryCode(); };
 function showLanding() {
  const code = getClassCode();
  if (!code) { showCodeScreen(); return; }
- state = { classCode: code, role: null, view: "student", current: 0, firstTry: 0, studentName: "", picks: [], startedAt: "", panel: "questions" };
+ state = { classCode: code, role: null, view: "student", current: 0, firstTry: 0, studentName: "", picks: [], startedAt: "", panel: "questions", testLength: "", questionIndices: [] };
  saveState();
  showScreen("landing");
 }
 $("change-code").onclick = () => {
  clearClassCode();
- state = { classCode: "", role: null, view: "student", current: 0, firstTry: 0, studentName: "", picks: [], startedAt: "", panel: "questions" };
+ state = { classCode: "", role: null, view: "student", current: 0, firstTry: 0, studentName: "", picks: [], startedAt: "", panel: "questions", testLength: "", questionIndices: [] };
  saveState();
  showCodeScreen();
 };
 $("role-student").onclick = () => { $("name-input").value = ""; $("name-msg").textContent = ""; showScreen("namepage"); $("name-input").focus(); };
 $("name-back").onclick = showLanding;
+function showLengthScreen() {
+ const total = questions.length;
+ $("length-ask").textContent = state.role === "student" && state.studentName
+  ? `Hi ${state.studentName}! Choose your test length to begin.`
+  : "Choose your test length to begin.";
+ $("len-15-sub").textContent = total < 15 ? `${total} available · random order` : "15 random questions";
+ $("len-30-sub").textContent = total < 30 ? `${total} available · random order` : "30 random questions";
+ $("len-all-sub").textContent = `${total} ${total === 1 ? "question" : "questions"}`;
+ showScreen("lengthpage");
+}
 function tryName() {
  const n = $("name-input").value.trim();
  if (!n) { $("name-msg").textContent = "Please type your name."; return; }
- state.role = "student"; state.view = "student"; state.studentName = n; saveState(); startQuiz(false);
+ state.role = "student"; state.view = "student"; state.studentName = n;
+ state.questionIndices = []; state.testLength = "";
+ saveState();
+ showLengthScreen();
 }
 $("name-go").onclick = tryName;
 $("name-input").onkeydown = (e) => { if (e.key === "Enter") tryName(); };
+$("length-back").onclick = () => {
+ if (state.role === "teacher") showTeacher();
+ else { $("name-msg").textContent = ""; showScreen("namepage"); $("name-input").focus(); }
+};
+$("len-15").onclick = () => startQuiz(false, 15);
+$("len-30").onclick = () => startQuiz(false, 30);
+$("len-all").onclick = () => startQuiz(false, "all");
 $("role-teacher").onclick = () => { $("gate-input").value = ""; $("gate-msg").textContent = ""; showScreen("gate"); $("gate-input").focus(); };
 $("gate-back").onclick = showLanding;
 function tryGate() {
@@ -868,7 +922,12 @@ function tryGate() {
 $("gate-go").onclick = tryGate;
 $("gate-input").onkeydown = (e) => { if (e.key === "Enter") tryGate(); };
 $("switch-user").onclick = showLanding;
-$("tab-student").onclick = () => { state.view = "student"; saveState(); startQuiz(false); };
+$("tab-student").onclick = () => {
+ state.view = "student";
+ state.questionIndices = []; state.testLength = "";
+ saveState();
+ showLengthScreen();
+};
 $("tab-teacher").onclick = () => { state.view = "teacher"; saveState(); showTeacher(); };
 
 function showTeacher() { showScreen("teacher"); setPanel(state.panel || "questions"); }
@@ -907,16 +966,43 @@ function speakableAnswer(a, idx) {
 }
 
 /* ---------- student mode ---------- */
-function startQuiz(resume) {
+function buildQuestionIndices(mode) {
+ const indices = questions.map((_, i) => i);
+ if (mode === "all") return indices;
+ for (let i = indices.length - 1; i > 0; i--) {
+ const j = Math.floor(Math.random() * (i + 1));
+ [indices[i], indices[j]] = [indices[j], indices[i]];
+ }
+ const limit = Number(mode) || indices.length;
+ return indices.slice(0, Math.min(limit, indices.length));
+}
+
+function startQuiz(resume, lengthMode) {
  showScreen("student");
  $("done").hidden = true;
  $("upload-status").textContent = "";
  $("upload-status").className = "";
  $("retry-upload").hidden = true;
- if (resume && state.current < questions.length) { current = state.current; firstTryCorrect = state.firstTry || 0; if (!state.picks) state.picks = []; }
- else { current = 0; firstTryCorrect = 0; state.picks = []; state.startedAt = new Date().toISOString(); }
+
+ const canResume = resume && Array.isArray(state.questionIndices) && state.questionIndices.length > 0 && state.current < state.questionIndices.length;
+ if (canResume) {
+ activeQuestions = state.questionIndices.map((idx) => questions[idx]).filter(Boolean);
+ current = state.current;
+ firstTryCorrect = state.firstTry || 0;
+ if (!state.picks) state.picks = [];
+ } else {
+ const mode = lengthMode || state.testLength || "all";
+ state.testLength = mode;
+ state.questionIndices = buildQuestionIndices(mode);
+ activeQuestions = state.questionIndices.map((idx) => questions[idx]).filter(Boolean);
+ current = 0;
+ firstTryCorrect = 0;
+ state.picks = [];
+ state.startedAt = new Date().toISOString();
+ }
+
  state.current = current; state.firstTry = firstTryCorrect; saveState();
- if (!questions.length) {
+ if (!activeQuestions.length) {
  $("quiz").hidden = true; $("empty").hidden = false;
  $("progress-bar").style.width = "0"; $("progress-text").textContent = "";
  return;
@@ -926,7 +1012,7 @@ function startQuiz(resume) {
 }
 
 function showQuestion() {
- const q = questions[current];
+ const q = activeQuestions[current];
  const existingPick = state.role === "student" ? (state.picks || []).find((p) => p.q === current + 1) : null;
  questionAnswered = Boolean(existingPick);
  $("q-text").textContent = q.text;
@@ -937,7 +1023,7 @@ function showQuestion() {
  $("picarea").hidden = !(q.pic || q.image || q.visual);
  $("feedback").textContent = ""; $("feedback").className = "";
  $("next").hidden = !questionAnswered;
- $("next").textContent = current === questions.length - 1 ? "Finish" : "Next →";
+ $("next").textContent = current === activeQuestions.length - 1 ? "Finish" : "Next →";
 
  const box = $("choices"); box.innerHTML = "";
  q.answers.forEach((a, i) => {
@@ -968,16 +1054,16 @@ function showQuestion() {
  wrap.append(sp, b);
  box.appendChild(wrap);
  });
- $("progress-bar").style.width = (current / questions.length * 100) + "%";
- $("progress-text").textContent = (state.role === "student" && state.studentName ? state.studentName + " · " : "") + `Question ${current + 1} of ${questions.length}`;
+ $("progress-bar").style.width = (current / activeQuestions.length * 100) + "%";
+ $("progress-text").textContent = (state.role === "student" && state.studentName ? state.studentName + " · " : "") + `Question ${current + 1} of ${activeQuestions.length}`;
 }
 
-$("speak").onclick = () => speakText(questions[current].text);
+$("speak").onclick = () => speakText(activeQuestions[current].text);
 
 function pick(i, wrap) {
  if (questionAnswered) return;
  questionAnswered = true;
- const q = questions[current];
+ const q = activeQuestions[current];
 
  wrap.classList.add("selected");
  document.querySelectorAll("#choices .choice-wrap").forEach((w) => w.classList.add("locked"));
@@ -992,12 +1078,12 @@ function pick(i, wrap) {
  state.firstTry = firstTryCorrect;
  saveState();
 
- $("next").textContent = current === questions.length - 1 ? "Finish" : "Next →";
+ $("next").textContent = current === activeQuestions.length - 1 ? "Finish" : "Next →";
  $("next").hidden = false;
 }
 
 $("next").onclick = () => {
- if (current < questions.length - 1) {
+ if (current < activeQuestions.length - 1) {
  current++; state.current = current; state.firstTry = firstTryCorrect; saveState(); showQuestion();
  } else finish();
 };
@@ -1005,11 +1091,11 @@ $("next").onclick = () => {
 function finish() {
  $("quiz").hidden = true; $("done").hidden = false;
  $("progress-bar").style.width = "100%";
- $("score").textContent = `You got ${firstTryCorrect} out of ${questions.length}!`;
- state.current = questions.length; saveState();
+ $("score").textContent = `You got ${firstTryCorrect} out of ${activeQuestions.length}!`;
+ state.current = activeQuestions.length; saveState();
  if (state.role === "student" && state.studentName) recordRun();
 }
-$("restart").onclick = () => startQuiz(false);
+$("restart").onclick = () => showLengthScreen();
 
 /* ---------- teacher mode ---------- */
 function renderList() {
@@ -1096,7 +1182,7 @@ function recordRun() {
  startedAt: state.startedAt,
  completedAt: new Date().toISOString(),
  firstTry: firstTryCorrect,
- total: questions.length,
+ total: activeQuestions.length,
  picks: state.picks || [],
  };
  const runs = loadResults();
@@ -1237,10 +1323,16 @@ $("clear-results").onclick = () => {
  showCodeScreen();
  return;
  }
- if (s && s.role === "student" && s.studentName) { state = Object.assign(state, s); startQuiz(true); }
- else if (s && s.role === "teacher") {
+ if (s && s.role === "student" && s.studentName) {
  state = Object.assign(state, s);
- if (state.view === "student") startQuiz(true); else showTeacher();
+ if (state.questionIndices && state.questionIndices.length) startQuiz(true);
+ else showLengthScreen();
+ } else if (s && s.role === "teacher") {
+ state = Object.assign(state, s);
+ if (state.view === "student") {
+  if (state.questionIndices && state.questionIndices.length) startQuiz(true);
+  else showLengthScreen();
+ } else showTeacher();
  } else showLanding();
 })();
 
