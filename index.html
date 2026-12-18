@@ -12,11 +12,17 @@ body {
  background: #0a8fe6; color: #1b2a49; min-height: 100vh;
 }
 header {
- display: flex; justify-content: space-between; align-items: center;
+ display: flex; justify-content: space-between; align-items: center; gap: 12px;
  padding: 10px 24px; background: #0a6fc0; color: #fff;
 }
-header h1 { margin: 0; font-size: 22px; }
-nav { display: flex; gap: 8px; }
+header h1 { margin: 0; font-size: 22px; flex-shrink: 0; }
+.hdr-right { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin-left: auto; min-width: 0; }
+#hdr-student {
+ font-size: 16px; font-weight: 600; color: #fff;
+ max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+ padding-right: 12px; border-right: 1.5px solid rgba(255,255,255,.45);
+}
+nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .tab {
  font: inherit; font-size: 15px; padding: 6px 16px; border: 2px solid #fff;
  background: transparent; color: #fff; border-radius: 999px; cursor: pointer;
@@ -92,7 +98,7 @@ main { max-width: 1100px; margin: 20px auto; padding: 0 24px; }
  background: #f1f7fc; border-radius: 10px; box-shadow: 0 2px 0 rgba(0,0,0,.15);
  overflow: hidden; transition: background .15s, box-shadow .15s;
 }
-.choice-wrap:hover:not(.locked) { background: #dcecf8; }
+.choice-wrap:hover:not(.locked):not(.selected) { background: #dcecf8; }
 .choice-wrap.selected { background: #fde8b2; box-shadow: inset 0 0 0 4px #f2b632; }
 .choice-speak {
  flex: none; align-self: center; margin-left: 14px;
@@ -169,7 +175,7 @@ input, textarea, select {
  background: #fff; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.08);
  transition: background .12s, border-color .12s, box-shadow .12s;
 }
-.class-btn:hover { background: #dcecf8; border-color: #0a6fc0; }
+.class-btn:hover:not(.selected) { background: #dcecf8; border-color: #0a6fc0; }
 .class-btn.selected { background: #fde8b2; border-color: #f2b632; box-shadow: inset 0 0 0 2px #f2b632; }
 @media (max-width: 480px) { .class-grid { grid-template-columns: repeat(3, 1fr); } }
 #debug-log {
@@ -189,18 +195,261 @@ input, textarea, select {
 .len-sub { font-size: 15px; color: #4a6282; font-weight: 500; }
 @media (max-width: 800px) { .tlayout { flex-direction: column; } #tside { width: 100%; } }
 
+/* Easter egg pastel themes (CSS variables per theme) */
+body.theme-transitioning,
+body.theme-transitioning header,
+body.theme-transitioning header h1,
+body.theme-transitioning #hdr-student,
+body.theme-transitioning .tab,
+body.theme-transitioning .welcome,
+body.theme-transitioning .ask,
+body.theme-transitioning #progress-text,
+body.theme-transitioning #preview-label,
+body.theme-transitioning #version-badge,
+body.theme-transitioning .role,
+body.theme-transitioning .gate-card,
+body.theme-transitioning #done,
+body.theme-transitioning #qbox,
+body.theme-transitioning #banner,
+body.theme-transitioning .choice-wrap,
+body.theme-transitioning .len-btn,
+body.theme-transitioning .pill,
+body.theme-transitioning #next {
+ transition: background-color .6s ease, border-color .6s ease, color .45s ease;
+}
+
+/* Emily - pastel buttercream yellow */
+body[data-theme="yellow"] {
+ --t-bg: #f9e89b; --t-hdr: #edd166; --t-on-bg: #3f2e04; --t-on-bg-muted: #594208; --t-on-hdr: #3b2b04;
+ --t-text-shadow: 0 1px 0 rgba(255,255,255,.55);
+ --t-tab-bg: rgba(255,255,255,.38); --t-tab-hover: rgba(255,255,255,.65); --t-tab-border: #946300; --t-tab-ink: #3b2b04;
+ --t-card: #fffef7; --t-card-border: #e5cb6c; --t-qbox: #ffffff; --t-banner: #fbf1c2; --t-banner-border: #ead47f;
+ --t-choice: #fffef8; --t-choice-hover: #f9edc0; --t-ink: #3a2a04; --t-sub: #634a0c;
+ --t-accent: #946300; --t-accent-hover: #734c00;
+ --t-cta-bg: #946300; --t-cta-hover: #734c00; --t-cta-ink: #ffffff; --t-cta-border: #946300;
+ --t-sel-bg: #fce68a; --t-sel-ring: #9e6c00;
+ --t-border: #e0c86d; --t-soft-bg: #fcf4cf; --t-row-border: #f0e2a8;
+ --t-bar-track: #fff9df; --t-bar-fill: #a87200; --t-preview-border: #946300;
+ --t-sparkle-glow: rgba(148,99,0,.35);
+}
+/* Mackenzie - pastel lilac */
+body[data-theme="lilac"] {
+ --t-bg: #d9c5f5; --t-hdr: #c1a4eb; --t-on-bg: #2e1b47; --t-on-bg-muted: #462c69; --t-on-hdr: #2a1842;
+ --t-text-shadow: 0 1px 0 rgba(255,255,255,.55);
+ --t-tab-bg: rgba(255,255,255,.35); --t-tab-hover: rgba(255,255,255,.62); --t-tab-border: #6840a8; --t-tab-ink: #2a1842;
+ --t-card: #fcfaff; --t-card-border: #c5ace8; --t-qbox: #ffffff; --t-banner: #ece2fb; --t-banner-border: #d7c5f2;
+ --t-choice: #fdfcff; --t-choice-hover: #efe6fc; --t-ink: #2d1b45; --t-sub: #543a7a;
+ --t-accent: #6840a8; --t-accent-hover: #522f8a;
+ --t-cta-bg: #6840a8; --t-cta-hover: #522f8a; --t-cta-ink: #ffffff; --t-cta-border: #6840a8;
+ --t-sel-bg: #e4d4fb; --t-sel-ring: #6840a8;
+ --t-border: #cbb4eb; --t-soft-bg: #f1e9fc; --t-row-border: #e3d6f5;
+ --t-bar-track: #f4eeff; --t-bar-fill: #7449b8; --t-preview-border: #6840a8;
+ --t-sparkle-glow: rgba(104,64,168,.32);
+}
+/* Kendall - pastel dusty navy */
+body[data-theme="navy"] {
+ --t-bg: #5c7094; --t-hdr: #445778; --t-on-bg: #ffffff; --t-on-bg-muted: #f3f6fc; --t-on-hdr: #ffffff;
+ --t-text-shadow: 0 2px 0 rgba(0,0,0,.22);
+ --t-tab-bg: transparent; --t-tab-hover: rgba(255,255,255,.16); --t-tab-border: #ffffff; --t-tab-ink: #ffffff;
+ --t-card: #f2f5fa; --t-card-border: #cfd8e8; --t-qbox: #f9fbfe; --t-banner: #dfe6f2; --t-banner-border: #c8d3e6;
+ --t-choice: #f7f9fc; --t-choice-hover: #e3e9f4; --t-ink: #1e2b42; --t-sub: #415270;
+ --t-accent: #3d5175; --t-accent-hover: #2e3e5c;
+ --t-cta-bg: #f6d46a; --t-cta-hover: #f2c53d; --t-cta-ink: #1b2a49; --t-cta-border: #f6d46a;
+ --t-sel-bg: #fde8b2; --t-sel-ring: #d69811;
+ --t-border: #b8c6de; --t-soft-bg: #e8edf6; --t-row-border: #d5dfee;
+ --t-bar-track: #e6ecf5; --t-bar-fill: #e8a71a; --t-preview-border: #ffffff;
+ --t-sparkle-glow: rgba(255,255,255,.45);
+}
+/* Erica - pastel peach-apricot orange */
+body[data-theme="orange"] {
+ --t-bg: #fad0a7; --t-hdr: #f2b277; --t-on-bg: #472106; --t-on-bg-muted: #63310c; --t-on-hdr: #421e05;
+ --t-text-shadow: 0 1px 0 rgba(255,255,255,.55);
+ --t-tab-bg: rgba(255,255,255,.35); --t-tab-hover: rgba(255,255,255,.62); --t-tab-border: #a84c0a; --t-tab-ink: #421e05;
+ --t-card: #fffaf5; --t-card-border: #ebb788; --t-qbox: #ffffff; --t-banner: #fce7d2; --t-banner-border: #f2cfa9;
+ --t-choice: #fffcf9; --t-choice-hover: #fce9d6; --t-ink: #421f06; --t-sub: #6b3711;
+ --t-accent: #a84c0a; --t-accent-hover: #873b06;
+ --t-cta-bg: #a84c0a; --t-cta-hover: #873b06; --t-cta-ink: #ffffff; --t-cta-border: #a84c0a;
+ --t-sel-bg: #fdd8b4; --t-sel-ring: #b5520b;
+ --t-border: #e8be95; --t-soft-bg: #fdedde; --t-row-border: #f5dcc4;
+ --t-bar-track: #fff2e6; --t-bar-fill: #bf590e; --t-preview-border: #a84c0a;
+ --t-sparkle-glow: rgba(168,76,10,.32);
+}
+/* Morgan - pastel blush pink */
+body[data-theme="pink"] {
+ --t-bg: #f8c8df; --t-hdr: #efa6c9; --t-on-bg: #4a1730; --t-on-bg-muted: #662444; --t-on-hdr: #45142c;
+ --t-text-shadow: 0 1px 0 rgba(255,255,255,.55);
+ --t-tab-bg: rgba(255,255,255,.36); --t-tab-hover: rgba(255,255,255,.64); --t-tab-border: #a6346b; --t-tab-ink: #45142c;
+ --t-card: #fff9fc; --t-card-border: #e8aecb; --t-qbox: #ffffff; --t-banner: #fce2ef; --t-banner-border: #f2c7dc;
+ --t-choice: #fffbfd; --t-choice-hover: #fce4f0; --t-ink: #45162d; --t-sub: #6e2a4b;
+ --t-accent: #a6346b; --t-accent-hover: #872554;
+ --t-cta-bg: #a6346b; --t-cta-hover: #872554; --t-cta-ink: #ffffff; --t-cta-border: #a6346b;
+ --t-sel-bg: #fbd2e6; --t-sel-ring: #b03972;
+ --t-border: #e6b4cc; --t-soft-bg: #fdeaf3; --t-row-border: #f4d4e4;
+ --t-bar-track: #fff0f7; --t-bar-fill: #ba3e7a; --t-preview-border: #a6346b;
+ --t-sparkle-glow: rgba(166,52,107,.30);
+}
+/* Kate - pastel mint-meadow green */
+body[data-theme="green"] {
+ --t-bg: #c1e6c8; --t-hdr: #9cd3a7; --t-on-bg: #153b20; --t-on-bg-muted: #225431; --t-on-hdr: #12361c;
+ --t-text-shadow: 0 1px 0 rgba(255,255,255,.55);
+ --t-tab-bg: rgba(255,255,255,.36); --t-tab-hover: rgba(255,255,255,.64); --t-tab-border: #256e3b; --t-tab-ink: #12361c;
+ --t-card: #f8fdf9; --t-card-border: #a6d4b0; --t-qbox: #ffffff; --t-banner: #def2e2; --t-banner-border: #c2e3c9;
+ --t-choice: #fafefa; --t-choice-hover: #e1f4e5; --t-ink: #163820; --t-sub: #285936;
+ --t-accent: #256e3b; --t-accent-hover: #1a542b;
+ --t-cta-bg: #256e3b; --t-cta-hover: #1a542b; --t-cta-ink: #ffffff; --t-cta-border: #256e3b;
+ --t-sel-bg: #caeecd; --t-sel-ring: #297a42;
+ --t-border: #add6b6; --t-soft-bg: #e7f6ea; --t-row-border: #cfe8d4;
+ --t-bar-track: #edf9f0; --t-bar-fill: #2c8246; --t-preview-border: #256e3b;
+ --t-sparkle-glow: rgba(37,110,59,.30);
+}
+/* Becky - pastel strawberry red */
+body[data-theme="red"] {
+ --t-bg: #f2a4a4; --t-hdr: #e38181; --t-on-bg: #471212; --t-on-bg-muted: #631d1d; --t-on-hdr: #400f0f;
+ --t-text-shadow: 0 1px 0 rgba(255,255,255,.5);
+ --t-tab-bg: rgba(255,255,255,.35); --t-tab-hover: rgba(255,255,255,.62); --t-tab-border: #a82a2a; --t-tab-ink: #400f0f;
+ --t-card: #fff8f8; --t-card-border: #e39a9a; --t-qbox: #ffffff; --t-banner: #fadddd; --t-banner-border: #f0bebe;
+ --t-choice: #fffbfb; --t-choice-hover: #fae0e0; --t-ink: #421212; --t-sub: #692222;
+ --t-accent: #a82a2a; --t-accent-hover: #871e1e;
+ --t-cta-bg: #a82a2a; --t-cta-hover: #871e1e; --t-cta-ink: #ffffff; --t-cta-border: #a82a2a;
+ --t-sel-bg: #f9c8c8; --t-sel-ring: #b32e2e;
+ --t-border: #e3a8a8; --t-soft-bg: #fce8e8; --t-row-border: #f2cfcf;
+ --t-bar-track: #ffefef; --t-bar-fill: #bd3333; --t-preview-border: #a82a2a;
+ --t-sparkle-glow: rgba(168,42,42,.32);
+}
+
+body[data-theme] { background: var(--t-bg); color: var(--t-ink); }
+body[data-theme] header { background: var(--t-hdr); color: var(--t-on-hdr); }
+body[data-theme] #hdr-student { color: var(--t-on-hdr); border-right-color: var(--t-tab-border); }
+body[data-theme] .tab { background: var(--t-tab-bg); border-color: var(--t-tab-border); color: var(--t-tab-ink); }
+body[data-theme] .tab:hover:not(.active) { background: var(--t-tab-hover); }
+body[data-theme] .tab.active { background: #fff; border-color: #fff; color: var(--t-accent); }
+body[data-theme] .welcome,
+body[data-theme] #preview-label,
+body[data-theme] #progress-text,
+body[data-theme] #empty { color: var(--t-on-bg); }
+body[data-theme] .ask,
+body[data-theme] #version-badge { color: var(--t-on-bg-muted); }
+body[data-theme] #feedback { color: var(--t-on-bg); text-shadow: var(--t-text-shadow); }
+body[data-theme] .role,
+body[data-theme] .gate-card,
+body[data-theme] #done { background: var(--t-card); color: var(--t-ink); border: 1.5px solid var(--t-card-border); }
+body[data-theme] .role:hover { background: #fff; }
+body[data-theme] .pill,
+body[data-theme] #next,
+body[data-theme] .big { background: var(--t-cta-bg); border-color: var(--t-cta-border); color: var(--t-cta-ink); }
+body[data-theme] .pill:hover:not(:disabled),
+body[data-theme] #next:hover,
+body[data-theme] .big:hover:not(:disabled) { background: var(--t-cta-hover); border-color: var(--t-cta-hover); }
+body[data-theme] .pill.light { background: #fff; color: var(--t-accent); border-color: var(--t-accent); }
+body[data-theme] .pill.light:hover:not(:disabled) { background: var(--t-choice-hover); border-color: var(--t-accent); color: var(--t-accent); }
+body[data-theme] #preview-back { border-color: var(--t-preview-border); }
+body[data-theme] #progress-wrap { background: var(--t-bar-track); box-shadow: inset 0 0 0 1.5px var(--t-border); }
+body[data-theme] #progress-bar { background: var(--t-bar-fill); }
+body[data-theme] #qbox { background: var(--t-qbox); border: 1.5px solid var(--t-card-border); }
+body[data-theme] #banner { background: var(--t-banner); border-bottom-color: var(--t-banner-border); }
+body[data-theme] #speak,
+body[data-theme] .choice-speak { background: var(--t-accent); color: #fff; }
+body[data-theme] #speak:hover,
+body[data-theme] .choice-speak:hover { background: var(--t-accent-hover); }
+body[data-theme] .choice-wrap { background: var(--t-choice); box-shadow: 0 2px 0 rgba(0,0,0,.12), inset 0 0 0 1.5px var(--t-card-border); }
+body[data-theme] .choice-wrap:hover:not(.locked):not(.selected) { background: var(--t-choice-hover); }
+body[data-theme] .choice-wrap.selected { background: var(--t-sel-bg); box-shadow: inset 0 0 0 4px var(--t-sel-ring); }
+body[data-theme] .choice { color: var(--t-ink); }
+body[data-theme] input,
+body[data-theme] textarea,
+body[data-theme] select { border-color: var(--t-border); color: var(--t-ink); background: #fff; }
+body[data-theme] input:focus,
+body[data-theme] textarea:focus,
+body[data-theme] select:focus { outline: 2px solid var(--t-accent); outline-offset: 1px; }
+body[data-theme] .plain:not(.danger) { border-color: var(--t-accent); color: var(--t-accent); }
+body[data-theme] .plain:not(.danger):hover { background: var(--t-soft-bg); }
+body[data-theme] .card,
+body[data-theme] #tside { border: 1px solid var(--t-card-border); }
+body[data-theme] .side { color: var(--t-ink); }
+body[data-theme] .side:hover { background: var(--t-soft-bg); }
+body[data-theme] .side.active { background: var(--t-banner); color: var(--t-accent); }
+body[data-theme] #res-table th { background: var(--t-soft-bg); }
+body[data-theme] #res-table th,
+body[data-theme] #res-table td { border-bottom-color: var(--t-row-border); }
+body[data-theme] #debug-log { background: var(--t-card); border-color: var(--t-border); color: var(--t-ink); }
+body[data-theme] .class-btn,
+body[data-theme] .len-btn { border-color: var(--t-border); color: var(--t-ink); }
+body[data-theme] .class-btn:hover:not(.selected),
+body[data-theme] .len-btn:hover { background: var(--t-choice-hover); border-color: var(--t-accent); }
+body[data-theme] .class-btn.selected { background: var(--t-sel-bg); border-color: var(--t-sel-ring); box-shadow: inset 0 0 0 2px var(--t-sel-ring); }
+body[data-theme] .len-sub,
+body[data-theme] .hint { color: var(--t-sub); }
+
+#becky-bee {
+ display: inline-flex; align-items: center; justify-content: center;
+ flex: none; line-height: 0; pointer-events: none; user-select: none;
+ animation: bee-float 3.2s ease-in-out infinite;
+}
+#becky-bee.pop { animation: bee-pop .55s cubic-bezier(.22, 1.3, .36, 1) both, bee-float 3.2s ease-in-out .55s infinite; }
+@keyframes bee-pop {
+ 0% { opacity: 0; transform: scale(0) rotate(18deg) translateY(8px); }
+ 100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+}
+@keyframes bee-float {
+ 0%, 100% { transform: translateY(0) rotate(0deg); }
+ 50% { transform: translateY(-3px) rotate(-2deg); }
+}
+
+#sparkle-layer {
+ position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 9999;
+}
+.sparkle-star {
+ position: absolute; left: 0; top: 0; will-change: transform, opacity;
+ animation: sparkle-pop var(--dur, 1.2s) ease-out var(--delay, 0s) forwards;
+ opacity: 0; filter: drop-shadow(0 0 3px var(--t-sparkle-glow, rgba(255,255,255,.45)));
+}
+@keyframes sparkle-pop {
+ 0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(0deg); }
+ 35% { opacity: 1; transform: translate(-50%, -50%) scale(1.18) rotate(45deg); }
+ 100% { opacity: 0; transform: translate(-50%, calc(-50% - 28px)) scale(0) rotate(110deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+ body.theme-transitioning, body.theme-transitioning * { transition: none !important; }
+ #becky-bee, #becky-bee.pop { animation: none !important; }
+ #sparkle-layer { display: none !important; }
+}
+
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
 <header>
  <h1>Practice Test</h1>
+ <div class="hdr-right">
+ <span id="hdr-student" hidden></span>
  <nav id="nav" hidden>
  <button id="tab-student" class="tab active">Student</button>
  <button id="tab-teacher" class="tab">Teacher</button>
  <button id="switch-user" class="tab">Switch user</button>
  <button id="change-code" class="tab">Change code</button>
  </nav>
+ <span id="becky-bee" title="Buzz!" aria-hidden="true" hidden>
+  <svg viewBox="0 0 58 46" width="44" height="35" xmlns="http://www.w3.org/2000/svg">
+   <ellipse cx="32" cy="14" rx="8.5" ry="11" fill="#ffffff" stroke="#c9878e" stroke-width="2" transform="rotate(-18 32 14)"/>
+   <ellipse cx="40" cy="16" rx="7.2" ry="9.5" fill="#fff4f5" stroke="#c9878e" stroke-width="2" transform="rotate(14 40 16)"/>
+   <path d="M18,16 Q13,8 8,10" fill="none" stroke="#2e2038" stroke-width="2" stroke-linecap="round"/>
+   <circle cx="8" cy="10" r="2.2" fill="#2e2038"/>
+   <path d="M23,14 Q20,6 16,6" fill="none" stroke="#2e2038" stroke-width="2" stroke-linecap="round"/>
+   <circle cx="16" cy="6" r="2.2" fill="#2e2038"/>
+   <polygon points="48,26 55,29 48,32" fill="#2e2038" stroke="#2e2038" stroke-width="1.4" stroke-linejoin="round"/>
+   <ellipse cx="31" cy="29" rx="19" ry="13.5" fill="#f7d443" stroke="#6e4f08" stroke-width="2.4"/>
+   <path d="M29,15.8 C31.5,24 31.5,34 29,42.2" fill="none" stroke="#2e2038" stroke-width="4.4" stroke-linecap="butt"/>
+   <path d="M38.5,17 C41,24.5 41,33.5 38.5,41" fill="none" stroke="#2e2038" stroke-width="4.4" stroke-linecap="butt"/>
+   <ellipse cx="31" cy="29" rx="19" ry="13.5" fill="none" stroke="#6e4f08" stroke-width="2.4"/>
+   <ellipse cx="22.5" cy="21.5" rx="4.5" ry="2.2" fill="#fff" opacity=".6" transform="rotate(-16 22.5 21.5)"/>
+   <circle cx="20" cy="27.5" r="2.4" fill="#2e2038"/>
+   <circle cx="19.3" cy="26.8" r="0.9" fill="#fff"/>
+   <circle cx="22.8" cy="32" r="2.5" fill="#f79bb0" opacity=".8"/>
+   <path d="M16.5,32 Q19,35 21.8,33" fill="none" stroke="#2e2038" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>
+ </span>
+ </div>
 </header>
+<div id="sparkle-layer" aria-hidden="true"></div>
 
 <main id="codepage" class="center" hidden>
  <div class="gate-card">
@@ -307,7 +556,7 @@ input, textarea, select {
  <div id="choices"></div>
  <div id="bottom">
  <div id="feedback" role="status" aria-live="polite"></div>
- <button id="next" hidden>Next &rarr;</button>
+ <button id="next" type="button" hidden>Submit &rarr;</button>
  </div>
  </section>
  <section id="done" hidden>
@@ -1301,10 +1550,11 @@ const SEED_QUESTIONS = [
 
 </script>
 <script>
-const APP_VERSION = "v0.0.13";
+const APP_VERSION = "v0.0.16";
 const KEY = "practiceTestQuestionsV2";
 const SKEY = "practiceTestSeedCountV1";
 const CKEY = "practiceTestClassCodeV1";
+const TKEY = "practiceTestThemeV1";
 const GATE_WORD = "Teacher";
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1-O36pRJ-rIAL8vgDAuQPbzU8ounUUGpn7DR_CYL4ai6uar8e5VVzGithHbKtPchU/exec";
 let questions = [];
@@ -1314,6 +1564,7 @@ let pendingImage = "";
 let previewIndex = null;
 let teacherScrollY = 0;
 let selectedClass = "";
+let selectedAnswerIndex = null;
 let current = 0, firstTryCorrect = 0, questionAnswered = false;
 let state = { classCode: "", role: null, view: "student", current: 0, firstTry: 0, studentName: "", studentClass: "", picks: [], startedAt: "", panel: "questions", testLength: "", questionIndices: [] };
 let lastPayload = null;
@@ -1351,8 +1602,100 @@ const sess = {
  try { if (chrome.storage && chrome.storage.session) { await chrome.storage.session.set({ state: s }); return; } } catch (e) {}
  try { sessionStorage.setItem("state", JSON.stringify(s)); } catch (e) {}
  },
+ async getTheme() {
+ try { if (chrome.storage && chrome.storage.session) { const r = await chrome.storage.session.get(TKEY); if (r && r[TKEY]) return r[TKEY]; } } catch (e) {}
+ try { return sessionStorage.getItem(TKEY) || ""; } catch (e) { return ""; }
+ },
+ async setTheme(name) {
+ try { sessionStorage.setItem(TKEY, name); } catch (e) {}
+ try { if (chrome.storage && chrome.storage.session) { await chrome.storage.session.set({ [TKEY]: name }); } } catch (e) {}
+ },
 };
 function saveState() { sess.set(state); }
+
+/* ---------- Easter egg pastel themes (persist for browser session) ---------- */
+const EASTER_THEMES = {
+ yellow: { sparkles: ["#ffffff", "#fff9d6", "#ffd84d", "#ffbe3b", "#fff2a6"], bee: false },
+ lilac:  { sparkles: ["#ffffff", "#f5edff", "#ffe484", "#b890f5", "#e6d4ff"], bee: false },
+ navy:   { sparkles: ["#ffffff", "#ffe68c", "#dce8ff", "#fff5cc", "#b7cef7"], bee: false },
+ orange: { sparkles: ["#ffffff", "#fff0db", "#ffba6b", "#ffe082", "#ff9e57"], bee: false },
+ pink:   { sparkles: ["#ffffff", "#ffe8f3", "#ff99c8", "#ffe49e", "#ffb8da"], bee: false },
+ green:  { sparkles: ["#ffffff", "#e8fff0", "#7ed99b", "#ffe896", "#b2f0c4"], bee: false },
+ red:    { sparkles: ["#ffffff", "#ffe8e8", "#ffe07d", "#ff8f8f", "#ffd0d0"], bee: true },
+};
+const EASTER_NAMES = {
+ emily: "yellow",
+ mackenzie: "lilac",
+ kendall: "navy",
+ erica: "orange",
+ morgan: "pink",
+ kate: "green",
+ becky: "red",
+};
+let sparkleTimer = null;
+let transitionTimer = null;
+
+function spawnSparkles(themeKey) {
+ const layer = $("sparkle-layer");
+ const theme = EASTER_THEMES[themeKey];
+ if (!layer || !theme) return;
+ if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+ if (sparkleTimer) clearTimeout(sparkleTimer);
+ layer.innerHTML = "";
+ const colors = theme.sparkles;
+ for (let i = 0; i < 30; i++) {
+  const s = document.createElement("span");
+  s.className = "sparkle-star";
+  const size = 14 + Math.round(Math.random() * 18);
+  const nearBee = theme.bee && i < 6;
+  const x = nearBee ? 76 + Math.random() * 22 : 4 + Math.random() * 92;
+  const y = nearBee ? 4 + Math.random() * 18 : 8 + Math.random() * 86;
+  const delay = (Math.random() * 0.65).toFixed(2) + "s";
+  const dur = (0.95 + Math.random() * 0.6).toFixed(2) + "s";
+  const fill = colors[i % colors.length];
+  s.style.left = x.toFixed(1) + "%";
+  s.style.top = y.toFixed(1) + "%";
+  s.style.setProperty("--delay", delay);
+  s.style.setProperty("--dur", dur);
+  s.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><path d="M12,1 L14.8,9.2 L23,12 L14.8,14.8 L12,23 L9.2,14.8 L1,12 L9.2,9.2 Z" fill="${fill}"/></svg>`;
+  layer.appendChild(s);
+ }
+ sparkleTimer = setTimeout(() => { if (layer) layer.innerHTML = ""; sparkleTimer = null; }, 2300);
+}
+function applyEasterTheme(themeKey, animate) {
+ const theme = EASTER_THEMES[themeKey];
+ if (!theme) return;
+ const currentTheme = document.body.getAttribute("data-theme") || "";
+ const changed = currentTheme !== themeKey;
+ if (animate && changed) {
+  if (transitionTimer) clearTimeout(transitionTimer);
+  document.body.classList.add("theme-transitioning");
+  transitionTimer = setTimeout(() => { document.body.classList.remove("theme-transitioning"); transitionTimer = null; }, 750);
+ }
+ document.body.setAttribute("data-theme", themeKey);
+ const bee = $("becky-bee");
+ if (bee) {
+  if (theme.bee) {
+   const wasHidden = bee.hidden;
+   bee.hidden = false;
+   if (animate && (changed || wasHidden)) bee.classList.add("pop");
+  } else {
+   bee.hidden = true;
+   bee.classList.remove("pop");
+  }
+ }
+ if (animate && changed) spawnSparkles(themeKey);
+}
+function activateEasterTheme(themeKey) {
+ if (!EASTER_THEMES[themeKey]) return;
+ const changed = (document.body.getAttribute("data-theme") || "") !== themeKey;
+ applyEasterTheme(themeKey, changed);
+ sess.setTheme(themeKey);
+}
+try {
+ const savedTheme = sessionStorage.getItem(TKEY) || "";
+ if (EASTER_THEMES[savedTheme]) applyEasterTheme(savedTheme, false);
+} catch (e) {}
 
 /* ---------- questions ---------- */
 function setSeedCount() { try { localStorage.setItem(SKEY, String(SEED_QUESTIONS.length)); } catch (e) {} }
@@ -1409,6 +1752,11 @@ function showScreen(name) {
  $("change-code").hidden = !hasCode || name === "codepage";
  $("tab-student").classList.toggle("active", (name === "student" && !inPreview) || (teacher && name === "lengthpage"));
  $("tab-teacher").classList.toggle("active", name === "teacher" || inPreview);
+ const showStudentName = state.role === "student" && Boolean(state.studentName) && (name === "lengthpage" || name === "student");
+ const hdrStudent = $("hdr-student");
+ hdrStudent.textContent = showStudentName ? state.studentName : "";
+ hdrStudent.title = showStudentName ? state.studentName : "";
+ hdrStudent.hidden = !showStudentName;
  $("version-badge").hidden = name !== "landing" && name !== "codepage";
 }
 
@@ -1513,6 +1861,8 @@ function tryName() {
  state.role = "student"; state.view = "student"; state.studentName = n; state.studentClass = selectedClass;
  state.questionIndices = []; state.testLength = "";
  saveState();
+ const eggTheme = EASTER_NAMES[n.toLowerCase()];
+ if (eggTheme) activateEasterTheme(eggTheme);
  showLengthScreen();
 }
 $("name-go").onclick = tryName;
@@ -1642,6 +1992,7 @@ function showQuestion() {
  $("preview-bar").hidden = !isPreview;
  const existingPick = !isPreview && state.role === "student" ? (state.picks || []).find((p) => p.q === current + 1) : null;
  questionAnswered = Boolean(existingPick);
+ selectedAnswerIndex = existingPick ? existingPick.index : null;
  $("q-text").textContent = q.text;
  $("q-visual").textContent = q.visual || "";
  $("q-pic").innerHTML = renderPic(q.pic);
@@ -1649,8 +2000,9 @@ function showQuestion() {
  if (q.image) { img.src = q.image; img.hidden = false; } else { img.hidden = true; img.removeAttribute("src"); }
  $("picarea").hidden = !(q.pic || q.image || q.visual);
  $("feedback").textContent = ""; $("feedback").className = "";
- $("next").hidden = isPreview || !questionAnswered;
- $("next").textContent = !isPreview && current === activeQuestions.length - 1 ? "Finish" : "Next →";
+ $("next").hidden = isPreview || selectedAnswerIndex === null;
+ const isLast = !isPreview && current === activeQuestions.length - 1;
+ $("next").textContent = questionAnswered ? (isLast ? "Finish" : "Next →") : (isLast ? "Submit & Finish" : "Submit →");
 
  const box = $("choices"); box.innerHTML = "";
  box.classList.toggle("stacked", q.answers.length > 3);
@@ -1669,6 +2021,7 @@ function showQuestion() {
  const b = document.createElement("button");
  b.type = "button";
  b.className = "choice";
+ b.setAttribute("aria-pressed", "false");
  const drawn = a.startsWith("@") ? renderPic(a.slice(1)) : "";
  if (drawn) { b.innerHTML = drawn; b.classList.add("pic"); } else { b.textContent = a; if (a.length > 14) b.classList.add("long"); }
  b.onclick = () => pick(i, wrap);
@@ -1676,7 +2029,7 @@ function showQuestion() {
  if (questionAnswered) {
   wrap.classList.add("locked");
   b.disabled = true;
-  if (existingPick && existingPick.index === i) wrap.classList.add("selected");
+  if (existingPick && existingPick.index === i) { wrap.classList.add("selected"); b.setAttribute("aria-pressed", "true"); }
  }
 
  wrap.append(sp, b);
@@ -1698,32 +2051,39 @@ $("speak").onclick = () => {
 
 function pick(i, wrap) {
  if (questionAnswered) return;
- questionAnswered = true;
+ selectedAnswerIndex = i;
 
+ document.querySelectorAll("#choices .choice-wrap").forEach((w) => w.classList.remove("selected"));
+ document.querySelectorAll("#choices .choice").forEach((b, idx) => b.setAttribute("aria-pressed", idx === i ? "true" : "false"));
  wrap.classList.add("selected");
- document.querySelectorAll("#choices .choice-wrap").forEach((w) => w.classList.add("locked"));
- document.querySelectorAll("#choices .choice").forEach((b) => (b.disabled = true));
 
  if (previewIndex !== null) return;
 
- const q = activeQuestions[current];
- if (i === q.correct) firstTryCorrect++;
-
- if (state.role === "student") {
- const a = q.answers[i];
- state.picks.push({ q: current + 1, question: q.text, selected: a.startsWith("@") ? "Picture choice " + (i + 1) : a, index: i, correct: i === q.correct });
- }
- state.firstTry = firstTryCorrect;
- saveState();
-
- $("next").textContent = current === activeQuestions.length - 1 ? "Finish" : "Next →";
+ const isLast = current === activeQuestions.length - 1;
+ $("next").textContent = isLast ? "Submit & Finish" : "Submit →";
  $("next").hidden = false;
 }
 
 $("next").onclick = () => {
  if (previewIndex !== null) return;
+ if (!questionAnswered) {
+  if (selectedAnswerIndex === null) return;
+  questionAnswered = true;
+  document.querySelectorAll("#choices .choice-wrap").forEach((w) => w.classList.add("locked"));
+  document.querySelectorAll("#choices .choice").forEach((b) => (b.disabled = true));
+
+  const q = activeQuestions[current];
+  if (selectedAnswerIndex === q.correct) firstTryCorrect++;
+
+  if (state.role === "student") {
+   const a = q.answers[selectedAnswerIndex];
+   state.picks.push({ q: current + 1, question: q.text, selected: a.startsWith("@") ? "Picture choice " + (selectedAnswerIndex + 1) : a, index: selectedAnswerIndex, correct: selectedAnswerIndex === q.correct });
+  }
+  state.firstTry = firstTryCorrect;
+ }
+ try { speechSynthesis.cancel(); } catch (e) {}
  if (current < activeQuestions.length - 1) {
- current++; state.current = current; state.firstTry = firstTryCorrect; saveState(); showQuestion();
+  current++; state.current = current; state.firstTry = firstTryCorrect; saveState(); showQuestion();
  } else finish();
 };
 
@@ -1983,6 +2343,8 @@ $("clear-results").onclick = () => {
 /* ---------- start ---------- */
 (async function init() {
  load();
+ const savedTheme = await sess.getTheme();
+ if (EASTER_THEMES[savedTheme]) applyEasterTheme(savedTheme, false);
  const s = await sess.get();
  if (s && s.classCode && !getClassCode() && /^\d{6}$/.test(s.classCode)) {
  setClassCode(s.classCode);
