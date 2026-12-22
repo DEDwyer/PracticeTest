@@ -184,6 +184,87 @@ input, textarea, select {
  font-family: ui-monospace, monospace; font-size: 13px;
  white-space: pre-wrap; word-break: break-word; min-height: 44px;
 }
+
+/* Labs experimental features grid & animations */
+.labs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-top: 14px; }
+.lab-card {
+ font: inherit; background: var(--t-card, #f4f9fd); border: 2px solid var(--t-border, #b8cfe8); border-radius: 16px;
+ padding: 22px 16px; text-align: center; cursor: pointer; color: var(--t-ink, #1b2a49);
+ box-shadow: 0 2px 6px rgba(0,0,0,.06); transition: transform .15s, box-shadow .15s, background .15s, border-color .15s;
+ display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.lab-card:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,.12); background: var(--t-choice-hover, #eef5fb); border-color: var(--t-accent, #0a6fc0); }
+.lab-icon { font-size: 38px; line-height: 1; }
+.lab-title { font-size: 18px; font-weight: 700; }
+.lab-desc { font-size: 13px; color: var(--t-sub, #556); font-weight: 500; }
+
+#lab-view {
+ position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
+ z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+#lab-modal {
+ background: var(--t-card, #fff); color: var(--t-ink, #1b2a49); width: 100%; max-width: 900px; height: 85vh;
+ border-radius: 24px; box-shadow: 0 12px 36px rgba(0,0,0,.25); display: flex; flex-direction: column; overflow: hidden;
+ border: 2px solid var(--t-border, #b8cfe8);
+}
+#lab-modal-header {
+ display: flex; align-items: center; justify-content: space-between; padding: 18px 24px;
+ background: var(--t-banner, #eef5fb); border-bottom: 2px solid var(--t-banner-border, #dbe6f0);
+}
+#lab-modal-title { font-size: 22px; font-weight: 700; margin: 0; }
+#lab-modal-close {
+ font: inherit; font-size: 16px; font-weight: 600; padding: 8px 18px; border-radius: 999px;
+ border: 2px solid var(--t-accent, #0a6fc0); background: #fff; color: var(--t-accent, #0a6fc0); cursor: pointer;
+}
+#lab-modal-close:hover { background: var(--t-soft-bg, #eef5fb); }
+#lab-modal-body { flex: 1; position: relative; overflow: hidden; background: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+#celebration-stage {
+ position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.cel-btn-wrap {
+ position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+ padding: 24px;
+}
+.cel-instruction { color: #f8fafc; font-size: 22px; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,.4); margin: 0; }
+#fire-btn {
+ width: 120px; height: 120px; border-radius: 50%; border: 6px solid #fff;
+ background: radial-gradient(circle at 35% 35%, #ff5252, #c62828); color: #fff;
+ font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 24px rgba(198,40,40,.6);
+ transition: transform .12s, box-shadow .12s, filter .12s; outline: none;
+}
+#fire-btn:hover { transform: scale(1.08); filter: brightness(1.1); box-shadow: 0 12px 30px rgba(198,40,40,.8); }
+#fire-btn:active { transform: scale(0.95); }
+
+/* Animation canvas elements */
+.cel-bird {
+ position: absolute; width: 36px; height: 24px; background-size: contain; background-repeat: no-repeat;
+ animation: bird-fly var(--dur, 3s) cubic-bezier(0.25, 1, 0.5, 1) forwards; will-change: transform, opacity;
+}
+@keyframes bird-fly {
+ 0% { transform: translate(var(--start-x), 105vh) scale(0.6) rotate(-10deg); opacity: 0; }
+ 15% { opacity: 1; }
+ 85% { opacity: 1; }
+ 100% { transform: translate(var(--end-x), -15vh) scale(1.1) rotate(15deg); opacity: 0; }
+}
+
+.cel-car {
+ position: absolute; bottom: 30px; height: 48px; width: 90px;
+ animation: car-drive var(--dur, 5s) linear forwards; will-change: transform;
+}
+@keyframes car-drive {
+ 0% { transform: translateX(var(--start-x)); }
+ 100% { transform: translateX(var(--end-x)); }
+}
+
+.firework-particle {
+ position: absolute; width: 8px; height: 8px; border-radius: 50%;
+ animation: fw-burst 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; will-change: transform, opacity;
+}
+@keyframes fw-burst {
+ 0% { transform: translate(0, 0) scale(1); opacity: 1; }
+ 100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
 .len-list { display: flex; flex-direction: column; gap: 12px; }
 .len-btn {
  display: flex; justify-content: space-between; align-items: center; width: 100%;
@@ -467,7 +548,7 @@ body[data-theme] .hint { color: var(--t-sub); }
  <h1 class="welcome">Welcome!</h1>
  <p class="ask">Are you a student or a teacher?</p>
  <div class="role-row">
- <button id="role-student" class="role"><span class="emoji">🌟</span>I'm a Student</button>
+ <button id="role-student" class="role"><span class="emoji">🤡</span>I'm a Student</button>
  <button id="role-teacher" class="role"><span class="emoji">🍎</span>I'm a Teacher</button>
  </div>
 </main>
@@ -500,6 +581,10 @@ body[data-theme] .hint { color: var(--t-sub); }
  <h2>How many questions?</h2>
  <p id="length-ask">Choose your test length to begin.</p>
  <div class="len-list">
+ <button id="len-5" class="len-btn" type="button">
+  <span class="len-title">5 questions</span>
+  <span id="len-5-sub" class="len-sub"></span>
+ </button>
  <button id="len-15" class="len-btn" type="button">
   <span class="len-title">15 questions</span>
   <span id="len-15-sub" class="len-sub"></span>
@@ -636,14 +721,43 @@ body[data-theme] .hint { color: var(--t-sub); }
 </div>
 <div id="panel-debug" hidden>
  <section class="card">
- <h2>Debug</h2>
+ <h2>Debug & Labs</h2>
  <p>Push a dummy practice test result to the Google Apps Script endpoint to test the Sheet integration.</p>
  <p><b>Active Class Code:</b> <span id="debug-code">-</span></p>
- <div class="row" style="justify-content:flex-start">
+ <div class="row" style="justify-content:flex-start; margin-bottom: 24px;">
  <button id="debug-push" class="big">Push dummy result to Sheet</button>
  </div>
  <pre id="debug-log">Ready.</pre>
  </section>
+
+ <section class="card">
+ <h2>Teacher Labs</h2>
+ <p>Explore experimental features and fun tools for your classroom.</p>
+ <div class="labs-grid">
+  <button type="button" class="lab-card" id="lab-btn-party">
+   <span class="lab-icon">🎉</span>
+   <span class="lab-title">Celebration Party</span>
+   <span class="lab-desc">Fireworks, flying birds & cruising cars</span>
+  </button>
+ </div>
+ </section>
+</div>
+
+<!-- Lab Modal Viewer -->
+<div id="lab-view" hidden>
+ <div id="lab-modal">
+  <div id="lab-modal-header">
+   <h3 id="lab-modal-title">Celebration Party</h3>
+   <button type="button" id="lab-modal-close">Close Lab</button>
+  </div>
+  <div id="lab-modal-body">
+   <div id="celebration-stage"></div>
+   <div class="cel-btn-wrap">
+    <p class="cel-instruction">Press the red button for fun animations!</p>
+    <button type="button" id="fire-btn">PARTY!</button>
+   </div>
+  </div>
+ </div>
 </div>
 </div>
 </div>
@@ -1550,7 +1664,7 @@ const SEED_QUESTIONS = [
 
 </script>
 <script>
-const APP_VERSION = "v0.0.16";
+const APP_VERSION = "v0.0.18";
 const KEY = "practiceTestQuestionsV2";
 const SKEY = "practiceTestSeedCountV1";
 const CKEY = "practiceTestClassCodeV1";
@@ -1624,13 +1738,13 @@ const EASTER_THEMES = {
  red:    { sparkles: ["#ffffff", "#ffe8e8", "#ffe07d", "#ff8f8f", "#ffd0d0"], bee: true },
 };
 const EASTER_NAMES = {
- emily: "yellow",
- mackenzie: "lilac",
+ emily: "red",
+ mackenzie: "orange",
  kendall: "navy",
- erica: "orange",
+ erica: "lilac",
  morgan: "pink",
  kate: "green",
- becky: "red",
+ becky: "yellow",
 };
 let sparkleTimer = null;
 let transitionTimer = null;
@@ -1877,6 +1991,7 @@ $("length-back").onclick = () => {
   $("name-input").focus();
  }
 };
+$("len-5").onclick = () => startQuiz(false, 5);
 $("len-15").onclick = () => startQuiz(false, 15);
 $("len-30").onclick = () => startQuiz(false, 30);
 $("len-all").onclick = () => startQuiz(false, "all");
@@ -1912,7 +2027,7 @@ function setPanel(p) {
  $("nav-debug").classList.toggle("active", p === "debug");
  if (p === "questions") renderList();
  else if (p === "results") renderResults();
- else renderDebug();
+ else { renderDebug(); closeLabModal(); }
 }
 $("nav-questions").onclick = () => setPanel("questions");
 $("nav-results").onclick = () => setPanel("results");
