@@ -192,6 +192,7 @@ input, textarea, select {
  padding: 22px 16px; text-align: center; cursor: pointer; color: var(--t-ink, #1b2a49);
  box-shadow: 0 2px 6px rgba(0,0,0,.06); transition: transform .15s, box-shadow .15s, background .15s, border-color .15s;
  display: flex; flex-direction: column; align-items: center; gap: 10px;
+ touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .lab-card:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,.12); background: var(--t-choice-hover, #eef5fb); border-color: var(--t-accent, #0a6fc0); }
 .lab-icon { font-size: 38px; line-height: 1; }
@@ -199,71 +200,120 @@ input, textarea, select {
 .lab-desc { font-size: 13px; color: var(--t-sub, #556); font-weight: 500; }
 
 #lab-view {
- position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
- z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px;
+ position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px);
+ z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;
 }
 #lab-modal {
- background: var(--t-card, #fff); color: var(--t-ink, #1b2a49); width: 100%; max-width: 900px; height: 85vh;
- border-radius: 24px; box-shadow: 0 12px 36px rgba(0,0,0,.25); display: flex; flex-direction: column; overflow: hidden;
+ background: var(--t-card, #fff); color: var(--t-ink, #1b2a49); width: 100%; max-width: 900px; height: min(85vh, 680px);
+ border-radius: 24px; box-shadow: 0 12px 36px rgba(0,0,0,.28); display: flex; flex-direction: column; overflow: hidden;
  border: 2px solid var(--t-border, #b8cfe8);
 }
 #lab-modal-header {
- display: flex; align-items: center; justify-content: space-between; padding: 18px 24px;
+ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px;
  background: var(--t-banner, #eef5fb); border-bottom: 2px solid var(--t-banner-border, #dbe6f0);
 }
 #lab-modal-title { font-size: 22px; font-weight: 700; margin: 0; }
 #lab-modal-close {
- font: inherit; font-size: 16px; font-weight: 600; padding: 8px 18px; border-radius: 999px;
+ font: inherit; font-size: 15px; font-weight: 600; padding: 8px 18px; border-radius: 999px;
  border: 2px solid var(--t-accent, #0a6fc0); background: #fff; color: var(--t-accent, #0a6fc0); cursor: pointer;
+ touch-action: manipulation; flex: none;
 }
 #lab-modal-close:hover { background: var(--t-soft-bg, #eef5fb); }
-#lab-modal-body { flex: 1; position: relative; overflow: hidden; background: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#lab-modal-body {
+ flex: 1; position: relative; overflow: hidden;
+ background: linear-gradient(180deg, #0b1224 0%, #162447 68%, #1e2f56 84%, #2d3748 84%, #1f2937 100%);
+ display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
 
 #celebration-stage {
- position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+ position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5;
+}
+.cel-road {
+ position: absolute; left: 0; right: 0; bottom: 0; height: 16%; pointer-events: none; z-index: 2;
+ background: linear-gradient(180deg, #334155 0%, #1f2937 100%);
+ border-top: 3px solid #64748b;
+}
+.cel-road::after {
+ content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px;
+ background: repeating-linear-gradient(90deg, #facc15 0 28px, transparent 28px 56px); opacity: .7;
 }
 .cel-btn-wrap {
  position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
  padding: 24px;
 }
-.cel-instruction { color: #f8fafc; font-size: 22px; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,.4); margin: 0; }
+.cel-instruction { color: #f8fafc; font-size: 20px; font-weight: 600; text-shadow: 0 2px 6px rgba(0,0,0,.5); margin: 0; }
 #fire-btn {
- width: 120px; height: 120px; border-radius: 50%; border: 6px solid #fff;
- background: radial-gradient(circle at 35% 35%, #ff5252, #c62828); color: #fff;
- font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 24px rgba(198,40,40,.6);
+ width: 126px; height: 126px; border-radius: 50%; border: 6px solid #fff;
+ background: radial-gradient(circle at 35% 32%, #ff6b6b, #dc2626 60%, #991b1b); color: #fff;
+ font: inherit; font-size: 20px; font-weight: 800; letter-spacing: .5px; cursor: pointer;
+ box-shadow: 0 10px 26px rgba(220,38,38,.55), inset 0 -4px 8px rgba(0,0,0,.25);
  transition: transform .12s, box-shadow .12s, filter .12s; outline: none;
+ touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
-#fire-btn:hover { transform: scale(1.08); filter: brightness(1.1); box-shadow: 0 12px 30px rgba(198,40,40,.8); }
-#fire-btn:active { transform: scale(0.95); }
+#fire-btn:hover { transform: scale(1.07); filter: brightness(1.08); box-shadow: 0 12px 32px rgba(220,38,38,.75); }
+#fire-btn:active { transform: scale(0.93); }
+#fire-btn:focus-visible { outline: 3px solid #facc15; outline-offset: 4px; }
 
-/* Animation canvas elements */
+/* Animation elements inside #celebration-stage */
 .cel-bird {
- position: absolute; width: 36px; height: 24px; background-size: contain; background-repeat: no-repeat;
- animation: bird-fly var(--dur, 3s) cubic-bezier(0.25, 1, 0.5, 1) forwards; will-change: transform, opacity;
+ position: absolute; bottom: -44px; width: 42px; height: 30px; z-index: 6;
+ will-change: transform, opacity;
+ animation: bird-fly var(--dur, 3.2s) cubic-bezier(0.22, 0.72, 0.36, 1) var(--delay, 0s) both;
 }
+.cel-bird svg { display: block; width: 100%; height: 100%; animation: bird-flap .32s ease-in-out infinite alternate; }
 @keyframes bird-fly {
- 0% { transform: translate(var(--start-x), 105vh) scale(0.6) rotate(-10deg); opacity: 0; }
- 15% { opacity: 1; }
- 85% { opacity: 1; }
- 100% { transform: translate(var(--end-x), -15vh) scale(1.1) rotate(15deg); opacity: 0; }
+ 0% { transform: translate(0, 0) scale(0.75); opacity: 0; }
+ 8% { opacity: 1; }
+ 90% { opacity: 1; }
+ 100% { transform: translate(var(--drift, 0px), var(--rise, -760px)) scale(1.1); opacity: 0; }
+}
+@keyframes bird-flap {
+ 0% { transform: scaleY(1) translateY(0); }
+ 100% { transform: scaleY(0.55) translateY(2px); }
 }
 
 .cel-car {
- position: absolute; bottom: 30px; height: 48px; width: 90px;
- animation: car-drive var(--dur, 5s) linear forwards; will-change: transform;
+ position: absolute; left: 0; height: 46px; width: 92px; z-index: 7;
+ will-change: transform;
 }
-@keyframes car-drive {
- 0% { transform: translateX(var(--start-x)); }
- 100% { transform: translateX(var(--end-x)); }
+.cel-car.go-right { animation: car-right var(--dur, 4.2s) linear var(--delay, 0s) both; }
+.cel-car.go-left { animation: car-left var(--dur, 4.2s) linear var(--delay, 0s) both; }
+.cel-car.go-left svg { transform: scaleX(-1); }
+.cel-car svg { display: block; width: 100%; height: 100%; }
+@keyframes car-right {
+ 0% { transform: translateX(-110px); }
+ 100% { transform: translateX(calc(var(--stage-w, 900px) + 110px)); }
+}
+@keyframes car-left {
+ 0% { transform: translateX(calc(var(--stage-w, 900px) + 110px)); }
+ 100% { transform: translateX(-110px); }
 }
 
 .firework-particle {
- position: absolute; width: 8px; height: 8px; border-radius: 50%;
- animation: fw-burst 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; will-change: transform, opacity;
+ position: absolute; width: 8px; height: 8px; margin-left: -4px; margin-top: -4px; border-radius: 50%; z-index: 8;
+ will-change: transform, opacity; box-shadow: 0 0 8px currentColor;
+ animation: fw-burst 1.05s cubic-bezier(0.12, 0.78, 0.3, 1) forwards;
 }
 @keyframes fw-burst {
- 0% { transform: translate(0, 0) scale(1); opacity: 1; }
- 100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+ 0% { transform: translate(0, 0) scale(1.15); opacity: 1; }
+ 75% { opacity: 1; }
+ 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(0.15); opacity: 0; }
+}
+.firework-core {
+ position: absolute; width: 18px; height: 18px; margin-left: -9px; margin-top: -9px; border-radius: 50%; z-index: 8;
+ animation: fw-flash .42s ease-out forwards; pointer-events: none;
+}
+@keyframes fw-flash {
+ 0% { transform: scale(0.3); opacity: 1; }
+ 100% { transform: scale(2.8); opacity: 0; }
+}
+@media (max-width: 600px) {
+ #lab-view { padding: 10px; }
+ #lab-modal { height: 82vh; border-radius: 18px; }
+ #lab-modal-header { padding: 12px 16px; }
+ #lab-modal-title { font-size: 19px; }
+ .cel-instruction { font-size: 17px; }
+ #fire-btn { width: 112px; height: 112px; font-size: 18px; }
 }
 .len-list { display: flex; flex-direction: column; gap: 12px; }
 .len-btn {
@@ -548,7 +598,7 @@ body[data-theme] .hint { color: var(--t-sub); }
  <h1 class="welcome">Welcome!</h1>
  <p class="ask">Are you a student or a teacher?</p>
  <div class="role-row">
- <button id="role-student" class="role"><span class="emoji">🤡</span>I'm a Student</button>
+ <button id="role-student" class="role"><span class="emoji">🌟</span>I'm a Student</button>
  <button id="role-teacher" class="role"><span class="emoji">🍎</span>I'm a Teacher</button>
  </div>
 </main>
@@ -751,7 +801,8 @@ body[data-theme] .hint { color: var(--t-sub); }
    <button type="button" id="lab-modal-close">Close Lab</button>
   </div>
   <div id="lab-modal-body">
-   <div id="celebration-stage"></div>
+   <div class="cel-road" aria-hidden="true"></div>
+   <div id="celebration-stage" aria-hidden="true"></div>
    <div class="cel-btn-wrap">
     <p class="cel-instruction">Press the red button for fun animations!</p>
     <button type="button" id="fire-btn">PARTY!</button>
@@ -1664,7 +1715,7 @@ const SEED_QUESTIONS = [
 
 </script>
 <script>
-const APP_VERSION = "v0.0.18";
+const APP_VERSION = "v0.0.19";
 const KEY = "practiceTestQuestionsV2";
 const SKEY = "practiceTestSeedCountV1";
 const CKEY = "practiceTestClassCodeV1";
@@ -1963,6 +2014,7 @@ function showLengthScreen() {
  $("length-ask").textContent = state.role === "student" && state.studentName
   ? `Hi ${state.studentName}! Choose your test length to begin.`
   : "Choose your test length to begin.";
+ $("len-5-sub").textContent = total < 5 ? `${total} available · random order` : "5 random questions";
  $("len-15-sub").textContent = total < 15 ? `${total} available · random order` : "15 random questions";
  $("len-30-sub").textContent = total < 30 ? `${total} available · random order` : "30 random questions";
  $("len-all-sub").textContent = `${total} ${total === 1 ? "question" : "questions"}`;
@@ -2409,6 +2461,123 @@ $("debug-push").onclick = async () => {
   btn.disabled = false;
  }
 };
+
+/* ---------- labs ---------- */
+let labTimers = [];
+function clearLabTimers() {
+ labTimers.forEach((id) => clearTimeout(id));
+ labTimers = [];
+}
+function openLabModal(title) {
+ const view = $("lab-view");
+ if (!view) return;
+ $("lab-modal-title").textContent = title || "Celebration Party";
+ view.hidden = false;
+}
+function closeLabModal() {
+ clearLabTimers();
+ const view = $("lab-view");
+ if (view) view.hidden = true;
+ const stage = $("celebration-stage");
+ if (stage) stage.innerHTML = "";
+}
+function triggerCelebrationParty() {
+ const stage = $("celebration-stage");
+ if (!stage) return;
+ const stageW = stage.clientWidth || window.innerWidth || 800;
+ const stageH = stage.clientHeight || window.innerHeight || 520;
+
+ // 1. Birds flying up from bottom to top
+ const birdColors = ["#facc15", "#38bdf8", "#f472b6", "#fb923c", "#a3e635"];
+ for (let i = 0; i < 12; i++) {
+  const bird = document.createElement("div");
+  bird.className = "cel-bird";
+  const color = birdColors[i % birdColors.length];
+  const leftPct = 6 + Math.random() * 82;
+  const drift = Math.round((Math.random() - 0.5) * 140);
+  const rise = -(stageH + 96);
+  const dur = (2.4 + Math.random() * 1.4).toFixed(2) + "s";
+  const delay = (Math.random() * 0.7).toFixed(2) + "s";
+  bird.style.left = leftPct.toFixed(1) + "%";
+  bird.style.setProperty("--drift", drift + "px");
+  bird.style.setProperty("--rise", rise + "px");
+  bird.style.setProperty("--dur", dur);
+  bird.style.setProperty("--delay", delay);
+  bird.innerHTML = `<svg viewBox="0 0 42 30" xmlns="http://www.w3.org/2000/svg"><path d="M2,18 Q11,4 21,16 Q31,4 40,18 Q31,13 21,21 Q11,13 2,18 Z" fill="${color}" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+  stage.appendChild(bird);
+  const t = setTimeout(() => { if (bird.parentNode) bird.parentNode.removeChild(bird); }, (parseFloat(dur) + parseFloat(delay)) * 1000 + 250);
+  labTimers.push(t);
+ }
+
+ // 2. Cars driving across bottom road (facing travel direction)
+ const carPalettes = [
+  { body: "#ef4444", roof: "#fca5a5", win: "#f8fafc" },
+  { body: "#3b82f6", roof: "#93c5fd", win: "#e0f2fe" },
+  { body: "#10b981", roof: "#6ee7b7", win: "#fef9c3" },
+  { body: "#f59e0b", roof: "#fde68a", win: "#f8fafc" },
+ ];
+ for (let j = 0; j < 4; j++) {
+  const car = document.createElement("div");
+  const goingLeft = j % 2 === 1;
+  car.className = "cel-car " + (goingLeft ? "go-left" : "go-right");
+  const p = carPalettes[j % carPalettes.length];
+  const dur = (3.2 + Math.random() * 1.4).toFixed(2) + "s";
+  const delay = (j * 0.45 + Math.random() * 0.25).toFixed(2) + "s";
+  car.style.bottom = (goingLeft ? 4 : 7) + "%";
+  car.style.setProperty("--stage-w", stageW + "px");
+  car.style.setProperty("--dur", dur);
+  car.style.setProperty("--delay", delay);
+  car.innerHTML = `<svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg"><path d="M24,22 L35,9 L66,9 L78,22 Z" fill="${p.roof}"/><path d="M29,21 L38,12 L51,12 L51,21 Z M55,12 L64,12 L73,21 L55,21 Z" fill="${p.win}"/><rect x="8" y="21" width="84" height="19" rx="7" fill="${p.body}"/><rect x="82" y="27" width="8" height="5" rx="2" fill="#fef08a"/><circle cx="26" cy="40" r="8" fill="#0f172a"/><circle cx="26" cy="40" r="4" fill="#cbd5e1"/><circle cx="74" cy="40" r="8" fill="#0f172a"/><circle cx="74" cy="40" r="4" fill="#cbd5e1"/></svg>`;
+  stage.appendChild(car);
+  const t = setTimeout(() => { if (car.parentNode) car.parentNode.removeChild(car); }, (parseFloat(dur) + parseFloat(delay)) * 1000 + 300);
+  labTimers.push(t);
+ }
+
+ // 3. Fireworks near top of stage
+ const fwColors = ["#f87171", "#fbbf24", "#34d399", "#60a5fa", "#f472b6", "#c084fc", "#ffffff"];
+ const burstCount = 5;
+ for (let b = 0; b < burstCount; b++) {
+  const bt = setTimeout(() => {
+   if ($("lab-view").hidden) return;
+   const cx = (14 + Math.random() * 72).toFixed(1) + "%";
+   const cy = (12 + Math.random() * 24).toFixed(1) + "%";
+   const mainColor = fwColors[b % fwColors.length];
+   const core = document.createElement("div");
+   core.className = "firework-core";
+   core.style.left = cx;
+   core.style.top = cy;
+   core.style.background = `radial-gradient(circle, #ffffff 0%, ${mainColor} 55%, transparent 75%)`;
+   stage.appendChild(core);
+   labTimers.push(setTimeout(() => { if (core.parentNode) core.parentNode.removeChild(core); }, 500));
+
+   const particleCount = 24;
+   const maxDist = Math.min(stageW, stageH) * 0.24;
+   for (let k = 0; k < particleCount; k++) {
+    const part = document.createElement("div");
+    part.className = "firework-particle";
+    const angle = (Math.PI * 2 / particleCount) * k + (Math.random() - 0.5) * 0.16;
+    const dist = (0.45 + Math.random() * 0.55) * maxDist;
+    const col = k % 3 === 0 ? "#ffffff" : mainColor;
+    part.style.left = cx;
+    part.style.top = cy;
+    part.style.color = col;
+    part.style.backgroundColor = col;
+    part.style.setProperty("--dx", Math.round(Math.cos(angle) * dist) + "px");
+    part.style.setProperty("--dy", Math.round(Math.sin(angle) * dist) + "px");
+    stage.appendChild(part);
+    labTimers.push(setTimeout(() => { if (part.parentNode) part.parentNode.removeChild(part); }, 1150));
+   }
+  }, b * 280);
+  labTimers.push(bt);
+ }
+}
+$("lab-btn-party").onclick = () => openLabModal("Celebration Party");
+$("lab-modal-close").onclick = closeLabModal;
+$("lab-view").onclick = (e) => { if (e.target === $("lab-view")) closeLabModal(); };
+$("fire-btn").onclick = triggerCelebrationParty;
+document.addEventListener("keydown", (e) => {
+ if (e.key === "Escape" && $("lab-view") && !$("lab-view").hidden) closeLabModal();
+});
 
 const pad2 = (n) => String(n).padStart(2, "0");
 function fmt(iso) {
